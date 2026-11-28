@@ -39,6 +39,7 @@ export function usePhotoTransformTool({
   selectionMaskRef,
   buffersRef,
   pushHistory,
+  popHistory,
   setTransform,
   setLayers,
   setTool,
@@ -55,6 +56,7 @@ export function usePhotoTransformTool({
   selectionMaskRef: MutableRefObject<HTMLCanvasElement | null>;
   buffersRef: RefObject<Map<string, HTMLCanvasElement>>;
   pushHistory: (label: string) => void;
+  popHistory: (label: string) => void;
   setTransform: Dispatch<SetStateAction<TransformState | null>>;
   setLayers: Dispatch<SetStateAction<PhotoLayer[]>>;
   setTool: (tool: PhotoTool) => void;
@@ -187,14 +189,14 @@ export function usePhotoTransformTool({
           transform.rotation
         );
       }
+      // The 'Free Transform' entry pushed when the session began picks up this result the next
+      // time history moves, so applying needs no entry of its own.
       endSession('Transform applied');
-      pushHistory('Transform');
       return;
     }
     // Vector layers already hold the transformed data; there is nothing to bake in.
     endSession('Transform applied');
-    pushHistory('Transform');
-  }, [transform, transformSourceRef, buffersRef, pushHistory, endSession]);
+  }, [transform, transformSourceRef, buffersRef, endSession]);
 
   const cancelTransform = useCallback(() => {
     if (!transform) {
@@ -214,8 +216,9 @@ export function usePhotoTransformTool({
     } else if (originalCanvasRef.current) {
       buffersRef.current?.set(transform.layerId, originalCanvasRef.current);
     }
+    popHistory('Free Transform');
     endSession('Transform cancelled');
-  }, [transform, buffersRef, setLayers, setTransform, endSession]);
+  }, [transform, buffersRef, setLayers, setTransform, endSession, popHistory]);
 
   return {beginTransform, applyTransform, cancelTransform, setTransformBox};
 }

@@ -30,6 +30,7 @@ export function usePhotoTextTool({
   setTextStrokeWidth,
   setTextStrokeColor,
   pushHistory,
+  popHistory,
   setStatus
 }: {
   layers: PhotoLayer[];
@@ -50,6 +51,7 @@ export function usePhotoTextTool({
   setTextStrokeWidth: (value: number) => void;
   setTextStrokeColor: (value: string) => void;
   pushHistory: (label: string) => void;
+  popHistory: (label: string) => void;
   setStatus: (status: string) => void;
 }) {
   const updateTextLayer = useCallback((id: string, changes: Partial<TextLayerData>) => {
@@ -85,25 +87,28 @@ export function usePhotoTextTool({
     if (textEditing.isNew && !layer?.text?.content.trim()) {
       setLayers(prev => prev.filter(item => item.id !== textEditing.layerId));
       setActiveLayerId(prev => prev === textEditing.layerId ? layers.find(item => item.id !== textEditing.layerId)?.id ?? '' : prev);
+      popHistory('New Text Layer');
     } else if (layer?.text?.content.trim()) {
       const label = layer.text.content.split('\n')[0].trim().slice(0, 36);
       setLayers(prev => prev.map(item => item.id === layer.id && item.name === 'Text' ? {...item, name: label || 'Text'} : item));
     }
     setTextEditing(null);
     setStatus('Text committed');
-  }, [layers, textEditing]);
+  }, [layers, textEditing, popHistory]);
 
   const cancelTextEditing = useCallback(() => {
     if (!textEditing) return;
     if (textEditing.isNew) {
       setLayers(prev => prev.filter(item => item.id !== textEditing.layerId));
       setActiveLayerId(prev => prev === textEditing.layerId ? layers.find(item => item.id !== textEditing.layerId)?.id ?? '' : prev);
+      popHistory('New Text Layer');
     } else {
       updateTextLayer(textEditing.layerId, textEditing.original);
+      popHistory('Edit Text');
     }
     setTextEditing(null);
     setStatus('Text editing cancelled');
-  }, [layers, textEditing, updateTextLayer]);
+  }, [layers, textEditing, updateTextLayer, popHistory]);
 
   return {updateTextLayer, startTextEditing, commitTextEditing, cancelTextEditing};
 }
