@@ -61,7 +61,11 @@ enabled 플래그를 주입(Dependency Injection)이나 인터페이스 단에�
 
 ```json
 [2, "a1b2c3", "BootNotification", {"chargePointVendor": "Example", "chargePointModel": "X1"}]
+```
+```json
 [3, "a1b2c3", {"status": "Accepted", "currentTime": "2026-09-01T00:00:00Z", "interval": 1800}]
+```
+```json
 [4, "a1b2c3", "FormationViolation", "payload is not valid", {}]
 ```
 

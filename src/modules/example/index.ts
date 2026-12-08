@@ -41,6 +41,15 @@ export const EXAMPLE_LINKS: ExampleLink[] = [
     href: '/example/example4',
     kind: 'dashboard',
     show: true
+  }
+  /*
+  {
+    id: 'kaisa-tool',
+    label: 'Kaisa Tool',
+    href: '/image/compress/',
+    kind: 'dashboard',
+    show: true,
+    external: false
   },
   {
     id: 'kaisa-kids',
@@ -51,21 +60,13 @@ export const EXAMPLE_LINKS: ExampleLink[] = [
     external: true
   },
   {
-    id: 'kaisa-tool',
-    label: 'Kaisa Tool',
-    href: '/image/compress/',
-    kind: 'dashboard',
-    show: true,
-    external: false
-  },
-  {
     id: 'kaisa-blog',
     label: 'Kaisa Blog',
     href: 'https://blog.kaisa.co.kr/',
     kind: 'dashboard',
     show: true,
     external: true
-  }
+  }*/
 ];
 
 export const getVisibleExampleLinks = () =>
