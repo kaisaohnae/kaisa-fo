@@ -21,7 +21,7 @@ import {usePhotoLayerFilters} from './use-photo-layer-filters';
 import {usePhotoLayerActions} from './use-photo-layer-actions';
 import {usePhotoDocumentSessions} from './use-photo-document-sessions';
 import {usePhotoWorkspaceAutosave} from './use-photo-workspace-autosave';
-import {NewDocumentModal, FillModal} from './photo-modals';
+import {NewDocumentModal, FillModal, ResizeModal, type ResizeAnchor} from './photo-modals';
 import {PhotoOptionsBar} from './photo-options-bar';
 import {PhotoSidebar} from './photo-sidebar';
 import {PhotoTextEditor} from './photo-text-editor';
@@ -105,6 +105,35 @@ import {
 
 type MenuKey = PhotoMenuKey | null;
 
+// Tools that paint with a round footprint get a size-accurate outline cursor; only brush and
+// eraser use the brush tip shape and angle.
+const BRUSH_CURSOR_TOOLS = new Set<PhotoTool>(['brush', 'eraser', 'clone', 'blurTool', 'sharpenTool', 'dodge', 'burn']);
+const TIPPED_TOOLS = new Set<PhotoTool>(['brush', 'eraser']);
+
+// Hover cursor for a Free Transform handle, turned with the box so a rotated edge still shows
+// the direction it will actually stretch in.
+const HANDLE_ANGLE: Partial<Record<TransformHandle, number>> = {e: 0, se: 45, s: 90, sw: 135, w: 180, nw: 225, n: 270, ne: 315};
+const ROTATE_CURSOR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'
+  + '<path d="M5 13a7 7 0 1 0 7-7H9" fill="none" stroke="white" stroke-width="4"/>'
+  + '<path d="M5 13a7 7 0 1 0 7-7H9" fill="none" stroke="black" stroke-width="1.8"/>'
+  + '<path d="M10 2 6 6l4 4" fill="none" stroke="black" stroke-width="1.8"/></svg>';
+const ROTATE_CURSOR = `url("data:image/svg+xml,${encodeURIComponent(ROTATE_CURSOR_SVG)}") 12 12, crosshair`;
+function transformCursor(handle: TransformHandle | null, rotation: number) {
+  if (!handle) return undefined;
+  if (handle === 'move') return 'move';
+  if (handle === 'rotate') return ROTATE_CURSOR;
+  const angle = (((HANDLE_ANGLE[handle] ?? 0) + rotation) % 180 + 180) % 180;
+  if (angle < 22.5 || angle >= 157.5) return 'ew-resize';
+  if (angle < 67.5) return 'nwse-resize';
+  if (angle < 112.5) return 'ns-resize';
+  return 'nesw-resize';
+}
+
+// Chrome and Edge keep these for themselves (new tab/window, close tab) in a normal tab. In
+// full screen the Keyboard Lock API hands them to the page, so Photoshop's Ctrl+T/N/W work there.
+const LOCKED_KEYS = ['KeyT', 'KeyN', 'KeyW'];
+type KeyboardLock = {lock?: (codes?: string[]) => Promise<void>; unlock?: () => void};
+
 // One open document's full state, parked in `sessionsRef` while another tab is active.
 // The active document's state lives directly in this component's useState/useRef hooks (as
 // before multi-document support existed); switching tabs captures the outgoing document into
@@ -157,10 +186,15 @@ export default function PhotoEditor() {
     lassoPoints?: {x: number; y: number}[];
     selectionStart?: PhotoSelection | null;
     anchorIndex?: number;
+    // History label of a move that has not changed anything yet; pushed on its first real step.
+    pendingHistory?: string;
+    moveBounds?: {x: number; y: number; w: number; h: number};
   } | null>(null);
   const spacePanRef = useRef(false);
   const [spacePan, setSpacePan] = useState(false);
   const [brushCursor, setBrushCursor] = useState<{x: number; y: number} | null>(null);
+  const [transformHover, setTransformHover] = useState<TransformHandle | null>(null);
+  const [fullscreen, setFullscreen] = useState(false);
   const clipboardRef = useRef<HTMLCanvasElement | null>(null);
   const layerStyleClipboardRef = useRef<LayerStyle | null>(null);
   const transformSourceRef = useRef<HTMLCanvasElement | null>(null);
@@ -194,6 +228,7 @@ export default function PhotoEditor() {
   const [brushAngle, setBrushAngle] = useState(0);
   const [brushSpacing, setBrushSpacing] = useState(12.5);
   const brushStrokeRef = useRef<BrushStrokeState>({distanceToNext: 0});
+  const lastStrokeRef = useRef<{x: number; y: number; layerId: string; target: 'layer' | 'mask'} | null>(null);
   const [retouchStrength, setRetouchStrength] = useState(35);
   const [shapeMode, setShapeMode] = useState<ShapeMode>('rect');
   const [shapeStyle, setShapeStyle] = useState<ShapeStyle>('fill');
@@ -219,6 +254,7 @@ export default function PhotoEditor() {
   const [hasDoc, setHasDoc] = useState(false);
   const [newDialog, setNewDialog] = useState(false);
   const [fillDialog, setFillDialog] = useState(false);
+  const [resizeDialog, setResizeDialog] = useState<'image' | 'canvas' | null>(null);
   const [fillSource, setFillSource] = useState('foreground');
   const [fillColor, setFillColor] = useState('#000000');
   const [fillOpacity, setFillOpacity] = useState(100);
@@ -257,7 +293,7 @@ export default function PhotoEditor() {
   const activeLayer = layers.find(l => l.id === activeLayerId) ?? null;
   const {selectedIds, selectLayer, resetSelection} = usePhotoLayerSelection({layers, activeLayerId, documentId: activeDocIdRef.current, setActiveLayerId});
   const liveSel = draftSel ?? selection;
-  const {historyRef, historyIndexRef, pushHistory, applyHistory, undo, redo} = usePhotoHistory({
+  const {historyRef, historyIndexRef, pushHistory, popHistory, applyHistory, undo: undoHistory, redo: redoHistory} = usePhotoHistory({
     width,
     height,
     layers,
@@ -306,6 +342,7 @@ export default function PhotoEditor() {
     setTextStrokeWidth,
     setTextStrokeColor,
     pushHistory,
+    popHistory,
     setStatus
   });
 
@@ -335,7 +372,10 @@ export default function PhotoEditor() {
     setZoomInputDraft
   });
 
-  const paint = useCallback(() => {
+  const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const contentVersionRef = useRef(0);
+  const compositeCacheRef = useRef<{inputs: unknown; version: number; tick: number; transform: TransformState | null; canvas: HTMLCanvasElement} | null>(null);
+  const paintNow = useCallback(() => {
     const view = viewCanvasRef.current;
     const viewport = viewportRef.current;
     if (!view || !viewport || !hasDoc) return;
@@ -351,9 +391,23 @@ export default function PhotoEditor() {
     ctx.fillStyle = '#1a1a1a';
     ctx.fillRect(0, 0, vw, vh);
 
-    const composed = compositeLayers(width, height, layerInputs());
+    // Panning, zooming, guides, pen hover and other view-only changes reuse the last composite;
+    // it is rebuilt only when layer data, the document, history or an explicit paint() changed.
+    const cache = compositeCacheRef.current;
+    let composed: HTMLCanvasElement;
+    if (cache && cache.inputs === layerInputs && cache.version === contentVersionRef.current && cache.tick === historyTick && cache.transform === transform) {
+      composed = cache.canvas;
+    } else {
+      composed = compositeLayers(width, height, layerInputs());
+      compositeCacheRef.current = {inputs: layerInputs, version: contentVersionRef.current, tick: historyTick, transform, canvas: composed};
+    }
 
-    const preview = createLayerCanvas(width, height);
+    // Reused between frames: allocating a document-sized canvas per frame thrashes memory on big images.
+    let preview = previewCanvasRef.current;
+    if (!preview || preview.width !== width || preview.height !== height) {
+      preview = createLayerCanvas(width, height);
+      previewCanvasRef.current = preview;
+    }
     const previewContext = preview.getContext('2d')!;
     const tile = createLayerCanvas(16, 16);
     const tileContext = tile.getContext('2d')!;
@@ -569,11 +623,33 @@ export default function PhotoEditor() {
       ctx.stroke();
       ctx.fillStyle = '#25282c'; ctx.fillRect(0, 0, ruler, ruler);
     }
-  }, [hasDoc, width, height, layerInputs, pan, zoom, liveSel, cropDraft, transform, getViewOrigin, showGrid, showRulers, gridSize, guides, guideDraft, draftSel, penPath, penHover]);
+  }, [hasDoc, width, height, layerInputs, pan, zoom, liveSel, cropDraft, transform, getViewOrigin, showGrid, showRulers, gridSize, guides, guideDraft, draftSel, penPath, penHover, historyTick]);
+
+  // Pointer moves can arrive far faster than the screen refreshes (1000 Hz mice), and each
+  // repaint composites every layer. `paint` only asks for a frame; the newest state is drawn once
+  // per animation frame, so a stroke never queues up stale redraws.
+  const paintNowRef = useRef(paintNow);
+  const paintFrameRef = useRef(0);
+  useEffect(() => {
+    paintNowRef.current = paintNow;
+  }, [paintNow]);
+  const requestFrame = useCallback(() => {
+    if (paintFrameRef.current) return;
+    paintFrameRef.current = requestAnimationFrame(() => {
+      paintFrameRef.current = 0;
+      paintNowRef.current();
+    });
+  }, []);
+  // Callers use paint() after changing pixels in place, so it also invalidates the composite.
+  const paint = useCallback(() => {
+    contentVersionRef.current++;
+    requestFrame();
+  }, [requestFrame]);
+  useEffect(() => () => cancelAnimationFrame(paintFrameRef.current), []);
 
   useEffect(() => {
-    paint();
-  }, [paint, historyTick]);
+    requestFrame();
+  }, [requestFrame, paintNow]);
 
   useEffect(() => {
     document.body.classList.add('photo-mode');
@@ -793,12 +869,35 @@ export default function PhotoEditor() {
     selectionMaskRef,
     buffersRef,
     pushHistory,
+    popHistory,
     setTransform,
     setLayers,
     setTool,
     setSelection,
     setStatus
   });
+
+  // Stepping through history while a transform or text edit is open would save that half-done
+  // state into the step being left. Ctrl+Z during a transform cancels it, as in Photoshop; an open
+  // text edit is committed first so its typing becomes a normal step.
+  const settleBeforeHistory = useCallback(() => {
+    if (transform) {
+      cancelTransform();
+      return false;
+    }
+    if (textEditing) commitTextEditing();
+    drawingRef.current = null;
+    return true;
+  }, [transform, cancelTransform, textEditing, commitTextEditing]);
+  const undo = useCallback(() => {
+    if (settleBeforeHistory()) undoHistory();
+  }, [settleBeforeHistory, undoHistory]);
+  const redo = useCallback(() => {
+    if (settleBeforeHistory()) redoHistory();
+  }, [settleBeforeHistory, redoHistory]);
+  const goToHistory = useCallback((index: number) => {
+    if (settleBeforeHistory()) applyHistory(index);
+  }, [settleBeforeHistory, applyHistory]);
 
   const mergeSelectedLayers = useCallback(() => {
     if (!hasDoc || transform) return;
@@ -955,6 +1054,23 @@ export default function PhotoEditor() {
     ));
   }, []);
 
+  // Reads the on-screen composite (cached by paintNow), so dragging the eyedropper stays cheap.
+  const sampleColor = (pt: {x: number; y: number}, toBackground: boolean) => {
+    const cache = compositeCacheRef.current;
+    const composed = cache && cache.canvas.width === width && cache.canvas.height === height
+      ? cache.canvas
+      : compositeLayers(width, height, layerInputs());
+    const ctx = composed.getContext('2d');
+    if (!ctx) return;
+    const x = Math.max(0, Math.min(width - 1, Math.floor(pt.x)));
+    const y = Math.max(0, Math.min(height - 1, Math.floor(pt.y)));
+    const d = ctx.getImageData(x, y, 1, 1).data;
+    const color = rgbaToHex(d[0], d[1], d[2]);
+    if (toBackground) setBg(color);
+    else setFg(color);
+    setStatus(color);
+  };
+
   const onPointerDown = (e: ReactPointerEvent) => {
     if (!hasDoc) return;
     closeContext();
@@ -978,6 +1094,24 @@ export default function PhotoEditor() {
         setGuideDraft(guide);
         return;
       }
+    }
+    // Ctrl/Command+click selects the topmost visible layer with a pixel under the pointer.
+    if (e.button === 0 && (e.ctrlKey || e.metaKey) && !transform && !textEditing && !spacePanRef.current) {
+      e.preventDefault();
+      const x = Math.floor(pt.x);
+      const y = Math.floor(pt.y);
+      if (x < 0 || y < 0 || x >= width || y >= height) return;
+      const inputs = layerInputs();
+      for (let i = layers.length - 1; i >= 0; i--) {
+        const input = inputs[i];
+        if (!input.visible || input.kind === 'adjustment') continue;
+        const alpha = compositeLayers(width, height, [{...input, opacity: 1}]).getContext('2d')?.getImageData(x, y, 1, 1).data[3] ?? 0;
+        if (alpha === 0) continue;
+        selectLayer(layers[i].id, false, false, false);
+        setStatus(`Layer: ${layers[i].name}`);
+        return;
+      }
+      return;
     }
     const currentTool = spacePanRef.current ? 'hand' : tool;
     if (currentTool !== 'text') (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -1016,17 +1150,8 @@ export default function PhotoEditor() {
       return;
     }
     if (currentTool === 'eyedropper') {
-      const composed = compositeLayers(width, height, layerInputs());
-      const ctx = composed.getContext('2d');
-      if (ctx) {
-        const x = Math.max(0, Math.min(width - 1, Math.floor(pt.x)));
-        const y = Math.max(0, Math.min(height - 1, Math.floor(pt.y)));
-        const d = ctx.getImageData(x, y, 1, 1).data;
-        const color = rgbaToHex(d[0], d[1], d[2]);
-        if (e.altKey) setBg(color);
-        else setFg(color);
-        setStatus(color);
-      }
+      sampleColor(pt, e.altKey);
+      drawingRef.current = {lastX: pt.x, lastY: pt.y, mode: 'eyedropper', startX: pt.x, startY: pt.y};
       return;
     }
     if (currentTool === 'text') {
@@ -1186,9 +1311,9 @@ export default function PhotoEditor() {
           mode: 'text-move',
           startX: pt.x,
           startY: pt.y,
-          startBox: {x: activeLayer.text.x, y: activeLayer.text.y, w: 0, h: 0, rotation: 0}
+          startBox: {x: activeLayer.text.x, y: activeLayer.text.y, w: 0, h: 0, rotation: 0},
+          pendingHistory: 'Move Text'
         };
-        pushHistory('Move Text');
         return;
       }
       if (activeLayer?.kind === 'shape' && activeLayer.shape && !activeLayer.locked) {
@@ -1198,9 +1323,9 @@ export default function PhotoEditor() {
           mode: 'shape-move',
           startX: pt.x,
           startY: pt.y,
-          startBox: {x: activeLayer.shape.x, y: activeLayer.shape.y, w: 0, h: 0, rotation: 0}
+          startBox: {x: activeLayer.shape.x, y: activeLayer.shape.y, w: 0, h: 0, rotation: 0},
+          pendingHistory: 'Move Shape'
         };
-        pushHistory('Move Shape');
         return;
       }
       const canvas = buffersRef.current.get(activeLayerId);
@@ -1214,9 +1339,9 @@ export default function PhotoEditor() {
         mode: 'move',
         startX: pt.x,
         startY: pt.y,
-        selectionStart: selection ? {...selection, points: selection.points?.map(point => ({...point}))} : null
+        selectionStart: selection ? {...selection, points: selection.points?.map(point => ({...point}))} : null,
+        pendingHistory: 'Move'
       };
-      pushHistory('Move');
       return;
     }
     if (currentTool === 'brush' || currentTool === 'eraser') {
@@ -1238,10 +1363,13 @@ export default function PhotoEditor() {
       // On mask, eraser paints black
       const maskEraseAsBlack = editTarget === 'mask' && currentTool === 'eraser';
       const paintAlpha = erase ? 1 : fgAlpha / 100;
+      // Shift+click joins this click to the end of the previous stroke with a straight line.
+      const last = lastStrokeRef.current;
+      const from = e.shiftKey && last && last.layerId === activeLayerId && last.target === editTarget ? last : pt;
       drawBrushStroke(
         ctx,
-        pt.x,
-        pt.y,
+        from.x,
+        from.y,
         pt.x,
         pt.y,
         brushSize,
@@ -1284,6 +1412,10 @@ export default function PhotoEditor() {
     setCursor({x: Math.round(pt.x), y: Math.round(pt.y)});
     if (tool === 'pen' && penPath) setPenHover(pt);
     const drag = drawingRef.current;
+    if (transform && !drag) {
+      const hover = hitTransformHandle(pt, transform);
+      if (hover !== transformHover) setTransformHover(hover);
+    }
     if (!drag) return;
 
     if (drag.mode === 'pen' && typeof drag.anchorIndex === 'number') {
@@ -1294,6 +1426,10 @@ export default function PhotoEditor() {
         next[anchorIndex] = {...next[anchorIndex], handle: {x: pt.x, y: pt.y}};
         return next;
       });
+      return;
+    }
+    if (drag.mode === 'eyedropper') {
+      sampleColor(pt, e.altKey);
       return;
     }
     if (drag.mode === 'pan') {
@@ -1350,19 +1486,23 @@ export default function PhotoEditor() {
       let dx = Math.round(pt.x - drag.startX);
       let dy = Math.round(pt.y - drag.startY);
       if (snapEnabled) {
-        const bounds = getOpaqueBounds(source) ?? {x: 0, y: 0, w: width, h: height};
+        // Scanning every pixel for the bounds is costly, so do it once per drag.
+        const bounds = drag.moveBounds ??= getOpaqueBounds(source) ?? {x: 0, y: 0, w: width, h: height};
         const snapped = snapBox({...bounds, x: bounds.x + dx, y: bounds.y + dy}, {guides, gridSize, zoom});
         dx = Math.round(snapped.x - bounds.x);
         dy = Math.round(snapped.y - bounds.y);
       }
-      const next = createLayerCanvas(width, height);
+      if (!dx && !dy && drag.pendingHistory) return;
+      if (drag.pendingHistory) {pushHistory(drag.pendingHistory); drag.pendingHistory = undefined;}
+      // Keep the source buffer's own size: an oversized pasted layer must not be cropped to the document.
+      const next = createLayerCanvas(source.width, source.height);
       const ctx = next.getContext('2d');
       if (ctx) ctx.drawImage(source, dx, dy);
       buffersRef.current.set(activeLayerId, next);
       if (activeLayer.hasMask && activeLayer.maskLinked) {
         const maskSource = moveMaskSourceRef.current;
         if (maskSource) {
-          const nm = createLayerCanvas(width, height);
+          const nm = createLayerCanvas(maskSource.width, maskSource.height);
           const mctx = nm.getContext('2d');
           if (mctx) mctx.drawImage(maskSource, dx, dy);
           masksRef.current.set(activeLayerId, nm);
@@ -1386,6 +1526,10 @@ export default function PhotoEditor() {
         x: drag.startBox.x + pt.x - drag.startX,
         y: drag.startBox.y + pt.y - drag.startY
       });
+      if (drag.pendingHistory) {
+        if (Math.round(next.x) === drag.startBox.x && Math.round(next.y) === drag.startBox.y) return;
+        pushHistory(drag.pendingHistory); drag.pendingHistory = undefined;
+      }
       updateTextLayer(activeLayer.id, {
         x: Math.round(next.x),
         y: Math.round(next.y)
@@ -1397,6 +1541,10 @@ export default function PhotoEditor() {
         x: drag.startBox.x + pt.x - drag.startX,
         y: drag.startBox.y + pt.y - drag.startY
       });
+      if (drag.pendingHistory) {
+        if (Math.round(next.x) === drag.startBox.x && Math.round(next.y) === drag.startBox.y) return;
+        pushHistory(drag.pendingHistory); drag.pendingHistory = undefined;
+      }
       updateShapeLayer(activeLayer.id, {x: Math.round(next.x), y: Math.round(next.y)});
       return;
     }
@@ -1529,6 +1677,9 @@ export default function PhotoEditor() {
         paint();
       }
     }
+    if (drag?.mode === 'draw' || drag?.mode === 'erase') {
+      lastStrokeRef.current = {x: drag.lastX, y: drag.lastY, layerId: activeLayerId, target: editTarget};
+    }
     if (drag?.mode === 'move') {
       moveSourceRef.current = null;
       moveMaskSourceRef.current = null;
@@ -1542,9 +1693,45 @@ export default function PhotoEditor() {
     setContextMenu({x: e.clientX, y: e.clientY, target: 'canvas'});
   };
 
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      await document.documentElement.requestFullscreen();
+      const keyboard = (navigator as Navigator & {keyboard?: KeyboardLock}).keyboard;
+      if (keyboard?.lock) {
+        await keyboard.lock(LOCKED_KEYS);
+        setStatus('Full screen · Ctrl+T, Ctrl+N and Ctrl+W now work · hold Esc to leave');
+      } else {
+        setStatus('Full screen · this browser cannot unlock Ctrl+T; use F or Ctrl+Alt+T');
+      }
+    } catch {
+      setStatus('Full screen is not available here');
+    }
+  }, []);
+
+  useEffect(() => {
+    const onChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setFullscreen(active);
+      if (!active) (navigator as Navigator & {keyboard?: KeyboardLock}).keyboard?.unlock?.();
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Alt') setAltPressed(true);
+
+      // Only reaches the page in full screen (see LOCKED_KEYS): close the document, like Photoshop.
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.code === 'KeyW') {
+        e.preventDefault();
+        if (!e.repeat && activeDocIdRef.current) closeDocument(activeDocIdRef.current);
+        return;
+      }
 
       // Same story as Ctrl+T below: the browser keeps Ctrl+N for a new window, so this really
       // answers Ctrl+Alt+N (and bare Ctrl+N in a standalone window).
@@ -1582,7 +1769,7 @@ export default function PhotoEditor() {
         return;
       }
 
-      if (fillDialog) return;
+      if (fillDialog || resizeDialog || newDialog) return;
       const mod = e.ctrlKey || e.metaKey;
       const key = e.key.toLowerCase();
 
@@ -1771,6 +1958,16 @@ export default function PhotoEditor() {
         else clearSelectionContent();
         return;
       }
+      if (transform && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        const amount = e.shiftKey ? 10 : 1;
+        setTransformBox({
+          x: transform.x + (e.key === 'ArrowLeft' ? -amount : e.key === 'ArrowRight' ? amount : 0),
+          y: transform.y + (e.key === 'ArrowUp' ? -amount : e.key === 'ArrowDown' ? amount : 0),
+          w: transform.w, h: transform.h, rotation: transform.rotation
+        });
+        return;
+      }
       if (tool === 'move' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
         e.preventDefault();
         const amount = e.shiftKey ? 10 : 1;
@@ -1862,6 +2059,8 @@ export default function PhotoEditor() {
     clearSelectionContent,
     fillActiveLayer,
     fillDialog,
+    resizeDialog,
+    newDialog,
     fg,
     bg,
     beginTransform,
@@ -1886,7 +2085,10 @@ export default function PhotoEditor() {
     nudgeActiveLayer,
     penPath,
     finishPenPath,
-    cancelPenPath
+    cancelPenPath,
+    closeDocument,
+    toggleFullscreen,
+    setTransformBox
   ]);
 
   useEffect(() => {
@@ -1918,6 +2120,93 @@ export default function PhotoEditor() {
     return () => window.removeEventListener('wheel', onWheel);
   }, []);
 
+  const resizeImage = (nw: number, nh: number) => {
+    if (!hasDoc || (nw === width && nh === height)) return;
+    if (transform) cancelTransform();
+    if (textEditing) commitTextEditing();
+    pushHistory('Image Size');
+    const sx = nw / width;
+    const sy = nh / height;
+    // Buffers can be larger than the document (an oversized pasted image), so scale by the
+    // document ratio rather than forcing every buffer to the new document size.
+    const scaleBuffer = (src: HTMLCanvasElement) => {
+      const sw = Math.max(1, Math.round(src.width * sx));
+      const sh = Math.max(1, Math.round(src.height * sy));
+      const next = createLayerCanvas(sw, sh);
+      const ctx = next.getContext('2d');
+      if (ctx) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(src, 0, 0, sw, sh);
+      }
+      return next;
+    };
+    for (const layer of layers) {
+      if (layer.kind !== 'raster') continue;
+      const src = buffersRef.current.get(layer.id);
+      if (src) buffersRef.current.set(layer.id, scaleBuffer(src));
+      const srcMask = layer.hasMask ? masksRef.current.get(layer.id) : null;
+      if (srcMask) masksRef.current.set(layer.id, scaleBuffer(srcMask));
+    }
+    const scale = Math.min(sx, sy);
+    setLayers(prev => prev.map(layer => {
+      if (layer.kind === 'text' && layer.text) {
+        return {...layer, text: {...layer.text, x: layer.text.x * sx, y: layer.text.y * sy, fontSize: layer.text.fontSize * scale}};
+      }
+      // Vector shapes are resampled with the image too, or they would stay at the old size.
+      if (layer.kind === 'shape' && layer.shape) {
+        return {...layer, shape: {
+          ...layer.shape,
+          x: layer.shape.x * sx, y: layer.shape.y * sy, w: layer.shape.w * sx, h: layer.shape.h * sy,
+          strokeWidth: layer.shape.strokeWidth * scale, cornerRadius: layer.shape.cornerRadius * scale
+        }};
+      }
+      return layer;
+    }));
+    setGuides(prev => prev.map(guide => ({...guide, position: Math.round(guide.position * (guide.orientation === 'vertical' ? sx : sy))})));
+    setWidth(nw);
+    setHeight(nh);
+    deselect();
+    setStatus(`Image resized to ${nw} × ${nh}px`);
+  };
+
+  const resizeCanvas = (nw: number, nh: number, anchor: ResizeAnchor) => {
+    if (!hasDoc || (nw === width && nh === height)) return;
+    if (transform) cancelTransform();
+    if (textEditing) commitTextEditing();
+    pushHistory('Canvas Size');
+    const fx = anchor.endsWith('l') ? 0 : anchor.endsWith('r') ? 1 : 0.5;
+    const fy = anchor.startsWith('t') ? 0 : anchor.startsWith('b') ? 1 : 0.5;
+    const ox = Math.round((nw - width) * fx);
+    const oy = Math.round((nh - height) * fy);
+    // Grow the buffer when the shifted content would reach past the new canvas, so a layer that
+    // already overhangs keeps its off-canvas pixels.
+    const reanchor = (src: HTMLCanvasElement, fill?: string) => {
+      const next = createLayerCanvas(Math.max(nw, ox + src.width), Math.max(nh, oy + src.height), fill);
+      next.getContext('2d')?.drawImage(src, ox, oy);
+      return next;
+    };
+    for (const layer of layers) {
+      if (layer.kind !== 'raster') continue;
+      const src = buffersRef.current.get(layer.id);
+      if (src) buffersRef.current.set(layer.id, reanchor(src));
+      const srcMask = layer.hasMask ? masksRef.current.get(layer.id) : null;
+      if (srcMask) masksRef.current.set(layer.id, reanchor(srcMask, '#ffffff'));
+    }
+    setLayers(prev => prev.map(layer =>
+      layer.kind === 'text' && layer.text
+        ? {...layer, text: {...layer.text, x: layer.text.x + ox, y: layer.text.y + oy}}
+        : layer.kind === 'shape' && layer.shape
+          ? {...layer, shape: {...layer.shape, x: layer.shape.x + ox, y: layer.shape.y + oy}}
+          : layer
+    ));
+    setGuides(prev => prev.map(guide => ({...guide, position: guide.position + (guide.orientation === 'vertical' ? ox : oy)})));
+    setWidth(nw);
+    setHeight(nh);
+    deselect();
+    setStatus(`Canvas resized to ${nw} × ${nh}px`);
+  };
+
   const menuItems: Record<
     Exclude<MenuKey, null>,
     {label: string; shortcut?: string; action: () => void; disabled?: boolean}[]
@@ -1930,16 +2219,9 @@ export default function PhotoEditor() {
       {label: 'Export as JPG', action: () => void saveAs('image/jpeg'), disabled: !hasDoc},
       {
         label: 'Close',
-        action: () => {
-          setHasDoc(false);
-          setLayers([]);
-          buffersRef.current.clear();
-          masksRef.current.clear();
-          historyRef.current = [];
-          setSelection(null);
-          setTransform(null);
-          setStatus('Closed');
-        },
+        // Same path as the tab's × button, so the tab strip, parked sessions, autosave and the
+        // unsaved-changes prompt all stay in step.
+        action: () => closeDocument(activeDocIdRef.current),
         disabled: !hasDoc
       }
     ],
@@ -1976,85 +2258,12 @@ export default function PhotoEditor() {
     image: [
       {
         label: 'Image Size…',
-        action: () => {
-          if (!hasDoc) return;
-          const nw = Number(window.prompt('Width (px)', String(width)));
-          const nh = Number(window.prompt('Height (px)', String(height)));
-          if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw < 1 || nh < 1) return;
-          pushHistory('Image Size');
-          // Buffers can be larger than the document (an oversized pasted image), so scale by
-          // the document ratio rather than forcing every buffer to the new document size.
-          const scaleBuffer = (src: HTMLCanvasElement) => {
-            const sw = Math.max(1, Math.round(src.width * nw / width));
-            const sh = Math.max(1, Math.round(src.height * nh / height));
-            const next = createLayerCanvas(sw, sh);
-            next.getContext('2d')?.drawImage(src, 0, 0, sw, sh);
-            return next;
-          };
-          for (const layer of layers) {
-            if (layer.kind !== 'raster') continue;
-            const src = buffersRef.current.get(layer.id);
-            if (src) buffersRef.current.set(layer.id, scaleBuffer(src));
-            if (layer.hasMask) {
-              const srcMask = masksRef.current.get(layer.id);
-              if (srcMask) masksRef.current.set(layer.id, scaleBuffer(srcMask));
-            }
-          }
-          setLayers(prev => prev.map(layer =>
-            layer.kind === 'text' && layer.text
-              ? {...layer, text: {
-                  ...layer.text,
-                  x: layer.text.x * nw / width,
-                  y: layer.text.y * nh / height,
-                  fontSize: layer.text.fontSize * Math.min(nw / width, nh / height)
-                }}
-              : layer
-          ));
-          setWidth(Math.round(nw));
-          setHeight(Math.round(nh));
-          deselect();
-        },
+        action: () => hasDoc && setResizeDialog('image'),
         disabled: !hasDoc
       },
       {
         label: 'Canvas Size…',
-        action: () => {
-          if (!hasDoc) return;
-          const nw = Number(window.prompt('Canvas width (px)', String(width)));
-          const nh = Number(window.prompt('Canvas height (px)', String(height)));
-          if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw < 1 || nh < 1) return;
-          pushHistory('Canvas Size');
-          const ox = Math.round((nw - width) / 2);
-          const oy = Math.round((nh - height) / 2);
-          // Grow the buffer when the shifted content would reach past the new canvas, so a
-          // layer that already overhangs keeps its off-canvas pixels.
-          const reanchor = (src: HTMLCanvasElement, fill?: string) => {
-            const next = createLayerCanvas(
-              Math.max(nw, ox + src.width),
-              Math.max(nh, oy + src.height),
-              fill
-            );
-            next.getContext('2d')?.drawImage(src, ox, oy);
-            return next;
-          };
-          for (const layer of layers) {
-            if (layer.kind !== 'raster') continue;
-            const src = buffersRef.current.get(layer.id);
-            if (src) buffersRef.current.set(layer.id, reanchor(src));
-            if (layer.hasMask) {
-              const srcMask = masksRef.current.get(layer.id);
-              if (srcMask) masksRef.current.set(layer.id, reanchor(srcMask, '#ffffff'));
-            }
-          }
-          setLayers(prev => prev.map(layer =>
-            layer.kind === 'text' && layer.text
-              ? {...layer, text: {...layer.text, x: layer.text.x + ox, y: layer.text.y + oy}}
-              : layer
-          ));
-          setWidth(Math.round(nw));
-          setHeight(Math.round(nh));
-          deselect();
-        },
+        action: () => hasDoc && setResizeDialog('canvas'),
         disabled: !hasDoc
       },
       {
@@ -2074,7 +2283,8 @@ export default function PhotoEditor() {
           buffersRef.current = new Map([[id, flat]]);
           masksRef.current = new Map();
           setLayers([layer]);
-          setActiveLayerId(id);
+          resetSelection(id);
+          setEditTarget('layer');
         },
         disabled: !hasDoc || layers.length < 2
       }
@@ -2195,7 +2405,8 @@ export default function PhotoEditor() {
           setPan({x: 0, y: 0});
         }
       },
-      {label: 'Fit on Screen', shortcut: 'Ctrl+0', action: fitZoom}
+      {label: 'Fit on Screen', shortcut: 'Ctrl+0', action: fitZoom},
+      {label: `${fullscreen ? '✓ ' : ''}Full Screen (unlocks Ctrl+T · N · W)`, action: () => void toggleFullscreen()}
     ]
   };
 
@@ -2495,7 +2706,20 @@ export default function PhotoEditor() {
               />
               <span>{Math.round(transform.rotation)}°</span>
             </label>
-            <span className="photo-options__badge">{Math.round(transform.w)} × {Math.round(transform.h)}px</span>
+            {(['x', 'y', 'w', 'h'] as const).map(field => (
+              <label className="photo-options__field" key={field}>{field.toUpperCase()}
+                <input className="photo-options__number" type="number" step={1}
+                  min={field === 'w' || field === 'h' ? 1 : undefined}
+                  value={Math.round(transform[field])}
+                  onChange={e => {
+                    const value = Number(e.target.value);
+                    if (!Number.isFinite(value) || ((field === 'w' || field === 'h') && value < 1)) return;
+                    setTransformBox({x: transform.x, y: transform.y, w: transform.w, h: transform.h, rotation: transform.rotation, [field]: value});
+                  }} />
+              </label>
+            ))}
+            <button type="button" className="photo-options__apply" title="Cancel transform (Esc)" onClick={cancelTransform}>✕ Cancel</button>
+            <button type="button" className="photo-options__apply is-primary" title="Apply transform (Enter or double-click)" onClick={applyTransform}>✓ Apply</button>
           </>
         ) : null}
         {activeLayer?.kind === 'adjustment' && activeLayer.adjustment === 'levels' && activeLayer.adjustmentParams ? (
@@ -2512,7 +2736,7 @@ export default function PhotoEditor() {
                     setLayers(prev => prev.map(layer => layer.id === activeLayerId
                       ? {...layer, adjustmentParams: {...(layer.adjustmentParams ?? DEFAULT_ADJUSTMENT), [key]: value}} : layer));
                   }}
-                  onPointerUp={() => pushHistory(`Levels ${label}`)}
+                  onPointerDown={() => pushHistory(`Levels ${label}`)}
                 />
                 <span>{activeLayer.adjustmentParams?.[key] ?? DEFAULT_ADJUSTMENT[key]}</span>
               </label>
@@ -2539,7 +2763,7 @@ export default function PhotoEditor() {
                       )
                     );
                   }}
-                  onPointerUp={() => pushHistory('Hue')}
+                  onPointerDown={() => pushHistory('Hue')}
                 />
                 <span>{activeLayer.adjustmentParams.hue}</span>
               </label>
@@ -2560,7 +2784,7 @@ export default function PhotoEditor() {
                       )
                     );
                   }}
-                  onPointerUp={() => pushHistory('Saturation')}
+                  onPointerDown={() => pushHistory('Saturation')}
                 />
                 <span>{activeLayer.adjustmentParams.saturation}</span>
               </label>
@@ -2581,7 +2805,7 @@ export default function PhotoEditor() {
                       )
                     );
                   }}
-                  onPointerUp={() => pushHistory('Lightness')}
+                  onPointerDown={() => pushHistory('Lightness')}
                 />
                 <span>{activeLayer.adjustmentParams.lightness}</span>
               </label>
@@ -2605,7 +2829,7 @@ export default function PhotoEditor() {
                       )
                     );
                   }}
-                  onPointerUp={() => pushHistory('Brightness')}
+                  onPointerDown={() => pushHistory('Brightness')}
                 />
                 <span>{activeLayer.adjustmentParams.brightness}</span>
               </label>
@@ -2626,7 +2850,7 @@ export default function PhotoEditor() {
                       )
                     );
                   }}
-                  onPointerUp={() => pushHistory('Contrast')}
+                  onPointerDown={() => pushHistory('Contrast')}
                 />
                 <span>{activeLayer.adjustmentParams.contrast}</span>
               </label>
@@ -2689,6 +2913,7 @@ export default function PhotoEditor() {
                 min={0}
                 max={100}
                 value={Math.round(activeLayer.opacity * 100)}
+                onPointerDown={() => pushHistory('Layer Opacity')}
                 onChange={e => {
                   const v = Number(e.target.value) / 100;
                   setLayers(prev => prev.map(l => (l.id === activeLayerId ? {...l, opacity: v} : l)));
@@ -2734,9 +2959,10 @@ export default function PhotoEditor() {
           ref={viewportRef}
           className="photo-viewport"
           data-tool={spacePan ? 'hand' : tool}
-          data-brush-cursor={hasDoc && !spacePan && (tool === 'brush' || tool === 'eraser' || tool === 'blurTool') ? '' : undefined}
+          data-brush-cursor={hasDoc && !spacePan && BRUSH_CURSOR_TOOLS.has(tool) ? '' : undefined}
           data-zoom-out={tool === 'zoom' && altPressed ? '' : undefined}
           data-filling={isFilling ? '' : undefined}
+          style={transform ? {cursor: transformCursor(drawingRef.current?.handle ?? transformHover, transform.rotation) ?? 'default'} : undefined}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerLeave={() => setBrushCursor(null)}
@@ -2787,8 +3013,8 @@ export default function PhotoEditor() {
           {guideDraft && <div className={`photo-guide-draft photo-guide-draft--${guideDraft.orientation}`} style={guideDraft.orientation === 'vertical'
             ? {left: textViewOrigin.dx + guideDraft.position * zoom}
             : {top: textViewOrigin.dy + guideDraft.position * zoom}} />}
-          {hasDoc && brushCursor && !guideDraft && !spacePan && (tool === 'brush' || tool === 'eraser' || tool === 'blurTool') ? (
-            <div className="photo-brush-cursor" style={{left: brushCursor.x, top: brushCursor.y, width: brushSize * zoom, height: brushSize * zoom * (tool !== 'blurTool' && brushTip === 'calligraphy' ? .28 : 1), borderRadius: tool !== 'blurTool' && brushTip === 'square' ? 0 : '50%', transform: `translate(-50%, -50%) rotate(${tool !== 'blurTool' ? brushAngle : 0}deg)`}} />
+          {hasDoc && brushCursor && !guideDraft && !spacePan && BRUSH_CURSOR_TOOLS.has(tool) ? (
+            <div className="photo-brush-cursor" style={{left: brushCursor.x, top: brushCursor.y, width: brushSize * zoom, height: brushSize * zoom * (TIPPED_TOOLS.has(tool) && brushTip === 'calligraphy' ? .28 : 1), borderRadius: TIPPED_TOOLS.has(tool) && brushTip === 'square' ? 0 : '50%', transform: `translate(-50%, -50%) rotate(${TIPPED_TOOLS.has(tool) ? brushAngle : 0}deg)`}} />
           ) : null}
           {editingTextLayer?.text ? (
             <PhotoTextEditor
@@ -3018,7 +3244,7 @@ export default function PhotoEditor() {
                     <button
                       type="button"
                       className={`photo-history__item${index === historyIndex ? ' is-active' : ''}${index > historyIndex ? ' is-future' : ''}`}
-                      onClick={() => applyHistory(index)}
+                      onClick={() => goToHistory(index)}
                     >
                       {entry.label}
                     </button>
@@ -3063,6 +3289,11 @@ export default function PhotoEditor() {
           </label>
         )}
         <span>{status}</span>
+        <button type="button" className={`photo-statusbar__fullscreen${fullscreen ? ' is-active' : ''}`}
+          title="Full screen lets Ctrl+T, Ctrl+N and Ctrl+W reach the editor instead of the browser"
+          onClick={() => void toggleFullscreen()}>
+          {fullscreen ? 'Exit full screen' : 'Full screen · Ctrl+T'}
+        </button>
         {selection ? (
           <span>
             Sel {Math.round(selection.w)} × {Math.round(selection.h)}
@@ -3130,6 +3361,13 @@ export default function PhotoEditor() {
           const color = fillSource === 'foreground' ? fg : fillSource === 'background' ? bg : fillSource === 'black' ? '#000000' : fillSource === 'white' ? '#ffffff' : fillSource === 'gray' ? '#808080' : fillColor;
           fillActiveLayer(color, fillOpacity, fillPreserve);
           setFillDialog(false);
+        }} />}
+      {resizeDialog && <ResizeModal mode={resizeDialog} width={width} height={height}
+        onCancel={() => setResizeDialog(null)}
+        onApply={(nw, nh, anchor) => {
+          setResizeDialog(null);
+          if (resizeDialog === 'image') resizeImage(nw, nh);
+          else resizeCanvas(nw, nh, anchor);
         }} />}
       <NewDocumentModal
         open={newDialog}

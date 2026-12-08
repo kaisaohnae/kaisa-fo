@@ -55,33 +55,62 @@ export function usePhotoHistory({
   const historyRef = useRef<HistorySnapshot[]>([]);
   const historyIndexRef = useRef(-1);
 
+  // Each entry holds the document as it looks AFTER its action, the way Photoshop's History panel
+  // works. Callers call pushHistory *before* they change anything, so at that moment the live
+  // document is the finished result of the previous action: it is written back into the current
+  // entry, and the new entry starts as the same state, to be brought up to date the next time
+  // history is pushed or navigated (see `captureLive`). Without that refresh, undo skipped a step
+  // and redo never brought an edit back.
+  const captureLive = useCallback(() => snapshotDocument(
+    width,
+    height,
+    layers.map(l => ({
+      ...l,
+      canvas: buffersRef.current.get(l.id) ?? null,
+      mask: masksRef.current.get(l.id) ?? null
+    })),
+    activeLayerId
+  ), [width, height, layers, activeLayerId, buffersRef, masksRef]);
+
   const pushHistory = useCallback(
     (label = 'Edit') => {
-      const snap = snapshotDocument(
-        width,
-        height,
-        layers.map(l => ({
-          ...l,
-          canvas: buffersRef.current.get(l.id) ?? null,
-          mask: masksRef.current.get(l.id) ?? null
-        })),
-        activeLayerId,
-        label
-      );
-      const next = historyRef.current.slice(0, historyIndexRef.current + 1);
-      next.push(snap);
+      const live = captureLive();
+      const index = historyIndexRef.current;
+      const next = historyRef.current.slice(0, index + 1);
+      if (index >= 0 && next[index]) next[index] = {...live, label: next[index].label};
+      next.push({...live, label});
       if (next.length > HISTORY_LIMIT) next.shift();
       historyRef.current = next;
       historyIndexRef.current = next.length - 1;
       setDirty(true);
       setHistoryTick(t => t + 1);
     },
-    [width, height, layers, activeLayerId, buffersRef, masksRef, setDirty, setHistoryTick]
+    [captureLive, setDirty, setHistoryTick]
   );
+
+  // Takes back the entry an action pushed when the action ended up changing nothing (a cancelled
+  // transform, an empty new text layer), so the History panel does not fill with no-op steps.
+  // Only the newest entry, and only when it still carries the expected label, so a later step
+  // pushed in between is never dropped by mistake.
+  const popHistory = useCallback((label: string) => {
+    const index = historyIndexRef.current;
+    if (index <= 0 || index !== historyRef.current.length - 1 || historyRef.current[index]?.label !== label) return;
+    historyRef.current = historyRef.current.slice(0, index);
+    historyIndexRef.current = index - 1;
+    setHistoryTick(t => t + 1);
+  }, [setHistoryTick]);
 
   const applyHistory = useCallback((index: number) => {
     const snap = historyRef.current[index];
     if (!snap) return;
+    const current = historyIndexRef.current;
+    const currentEntry = historyRef.current[current];
+    if (currentEntry) {
+      // Save the live result into the step being left, so redo can come back to it.
+      const entries = historyRef.current.slice();
+      entries[current] = {...captureLive(), label: currentEntry.label};
+      historyRef.current = entries;
+    }
     const restored = restoreSnapshot(snap, buffersRef.current, masksRef.current);
     setWidth(snap.width);
     setHeight(snap.height);
@@ -97,6 +126,7 @@ export function usePhotoHistory({
     setHistoryTick(t => t + 1);
     setStatus(snap.label);
   }, [
+    captureLive,
     buffersRef,
     masksRef,
     setWidth,
@@ -123,5 +153,5 @@ export function usePhotoHistory({
     applyHistory(historyIndexRef.current + 1);
   }, [applyHistory]);
 
-  return {historyRef, historyIndexRef, pushHistory, applyHistory, undo, redo};
+  return {historyRef, historyIndexRef, pushHistory, popHistory, applyHistory, undo, redo};
 }

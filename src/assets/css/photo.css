@@ -1053,3 +1053,16 @@ body.photo-mode {
 .photo-menubar__doc {
   padding-top: 10px;
 }
+
+.photo-modal__hint { margin: 0 0 4px; font-size: 12px; opacity: .7; }
+.photo-modal__error { margin: 0; font-size: 12px; color: #ff7b72; }
+.photo-modal__anchor { display: grid; grid-template-columns: repeat(3, 22px); gap: 3px; margin: 4px 0; }
+.photo-modal__anchor button { width: 22px; height: 22px; padding: 0; border: 1px solid #555; border-radius: 3px; background: #2a2d31; cursor: pointer; }
+.photo-modal__anchor button.is-active { background: #2f7de1; border-color: #2f7de1; }
+.photo-modal__actions button:disabled { opacity: .5; cursor: not-allowed; }
+
+.photo-statusbar__fullscreen { margin-left: auto; order: 10; padding: 1px 8px; border: 1px solid var(--photo-border); border-radius: 3px; background: transparent; color: inherit; font-size: 11px; cursor: pointer; }
+.photo-statusbar__fullscreen:hover, .photo-statusbar__fullscreen.is-active { color: #fff; border-color: #2f7de1; }
+.photo-options__apply { padding: 2px 9px; border: 1px solid var(--photo-border); border-radius: 3px; background: #2a2d31; color: #ddd; cursor: pointer; font-size: 12px; }
+.photo-options__apply.is-primary { background: #2f7de1; border-color: #2f7de1; color: #fff; }
+.photo-options__apply:hover { filter: brightness(1.15); }

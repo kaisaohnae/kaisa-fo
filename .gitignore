@@ -38,8 +38,3 @@ next-env.d.ts
 
 .pnp.cjs
 .pnp.loader.mjs
-
-# Claude Code (개인 지침)
-CLAUDE.md
-CLAUDE.local.md
-.claude/settings.local.json
