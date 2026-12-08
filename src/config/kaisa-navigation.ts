@@ -1,7 +1,7 @@
 export type KaisaSite = 'fo';
 
 /** Top-level paths served by the tool pages (src/app/(tools)). */
-const TOOL_PATH_PREFIXES = ['/image/', '/pdf/', '/format/', '/edit/', '/util/', '/photo/'];
+const TOOL_PATH_PREFIXES = ['/image/', '/pdf/', '/format/', '/edit/', '/util/', '/photo/', '/illust/'];
 function navUrl(value: string | undefined, fallback: string) {
   if (!value) return fallback;
   try {

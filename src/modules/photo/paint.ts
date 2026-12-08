@@ -233,6 +233,19 @@ export function drawShapeLayer(canvas: HTMLCanvasElement, shape: ShapeLayerData)
     ctx.rotate(rotation * Math.PI / 180);
     ctx.translate(-(shape.x + shape.w / 2), -(shape.y + shape.h / 2));
   }
+  if (ctx && shape.path) {
+    const p = shape.path;
+    const matrix = new DOMMatrix().translate(shape.x, shape.y).scale(p.w ? shape.w / p.w : 1, p.h ? shape.h / p.h : 1);
+    const path = new Path2D();
+    path.addPath(new Path2D(p.d), matrix);
+    if (shape.style !== 'stroke') { ctx.globalAlpha = shape.fillAlpha; ctx.fillStyle = shape.fill; ctx.fill(path, p.fillRule); }
+    if (shape.style !== 'fill') {
+      ctx.globalAlpha = shape.strokeAlpha; ctx.strokeStyle = shape.stroke; ctx.lineWidth = Math.max(1, shape.strokeWidth); ctx.stroke(path);
+    }
+    ctx.globalAlpha = 1;
+    if (rotation) ctx.restore();
+    return;
+  }
   drawShape(
     canvas, shape.x, shape.y, shape.w, shape.h, shape.mode, shape.style,
     shape.fill, shape.stroke, shape.strokeWidth, shape.fillAlpha, shape.strokeAlpha, shape.cornerRadius

@@ -3102,7 +3102,7 @@ export default function PhotoEditor() {
                     key={layer.id}
                     role="option"
                     aria-selected={selectedIds.includes(layer.id)}
-                    className={`photo-layer${layer.id === activeLayerId ? ' is-active' : ''}${layer.kind === 'adjustment' ? ' is-adj' : ''}${layer.kind === 'text' ? ' is-text' : ''}${dragLayerId === layer.id ? ' is-dragging' : ''}`}
+                    className={`photo-layer${layer.id === activeLayerId ? ' is-active' : ''}${selectedIds.length > 1 && selectedIds.includes(layer.id) ? ' is-selected' : ''}${layer.kind === 'adjustment' ? ' is-adj' : ''}${layer.kind === 'text' ? ' is-text' : ''}${dragLayerId === layer.id ? ' is-dragging' : ''}`}
                     draggable={renameId !== layer.id}
                     onDragStart={e => {
                       e.dataTransfer.effectAllowed = 'move';

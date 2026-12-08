@@ -147,6 +147,15 @@ export interface ShapeLayerData {
   cornerRadius: number;
   // Degrees, applied around the shape's own centre by the renderer.
   rotation?: number;
+  // A free-form vector (pasted from Illust): drawn instead of `mode`, scaled from its own box to x/y/w/h.
+  path?: ShapePathData;
+}
+
+export interface ShapePathData {
+  d: string;
+  w: number;
+  h: number;
+  fillRule: 'nonzero' | 'evenodd';
 }
 
 export interface PhotoSelection {

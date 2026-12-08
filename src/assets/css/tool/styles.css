@@ -2191,3 +2191,27 @@ html[data-theme='dark'] .tool-category-nav__link.tool-category-nav__link--photo 
   .tool-guide__summary { flex-wrap: wrap; row-gap: 2px; }
   .tool-guide__summary-meta { order: 3; width: 100%; }
 }
+
+/* App colors: Photo navy / Illust brown (own shades, not a vendor's brand colors) */
+.tool-category-nav__link.tool-category-nav__link--photo,
+html[data-theme='dark'] .tool-category-nav__link.tool-category-nav__link--photo {
+  background: rgba(42, 95, 147, .5);
+  color: #fff;
+  padding-right: 15px;
+}
+.tool-category-nav__link.tool-category-nav__link--photo:hover,
+html[data-theme='dark'] .tool-category-nav__link.tool-category-nav__link--photo:hover {
+  background: rgba(58, 118, 176, .5);
+  color: #fff;
+}
+.tool-category-nav__link.tool-category-nav__link--illust,
+html[data-theme='dark'] .tool-category-nav__link.tool-category-nav__link--illust {
+  margin-left: -10px;
+  background: rgba(135, 64, 29, .5);
+  color: #fff;
+}
+.tool-category-nav__link.tool-category-nav__link--illust:hover,
+html[data-theme='dark'] .tool-category-nav__link.tool-category-nav__link--illust:hover {
+  background: rgba(162, 78, 38, .5);
+  color: #fff;
+}

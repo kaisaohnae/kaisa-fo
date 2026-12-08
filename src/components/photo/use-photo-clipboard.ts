@@ -1,5 +1,6 @@
 import {useEffect, type Dispatch, type SetStateAction, type RefObject} from 'react';
-import {canvasFromImageFile, createPlacedLayerCanvas, createRasterLayer, type PhotoLayer, type PhotoTool, type PhotoSelection} from '@/modules/photo';
+import {canvasFromImageFile, createPlacedLayerCanvas, createRasterLayer, createShapeLayer, type PhotoLayer, type PhotoTool, type PhotoSelection} from '@/modules/photo';
+import {parseVectorClipboard} from '@/modules/shared/vector-clipboard';
 type Props = {
   hasDoc: boolean; width: number; height: number;
   activeDocIdRef: RefObject<string>;
@@ -19,6 +20,27 @@ export function usePhotoClipboard({hasDoc, width, height, activeDocIdRef, buffer
     const onPaste = (event: ClipboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      // Shapes copied in Illust arrive as vector shape layers at the same coordinates.
+      const vectors = hasDoc ? parseVectorClipboard(event.clipboardData?.getData('text/plain') ?? '') : null;
+      if (vectors) {
+        event.preventDefault();
+        pushHistory('Paste Vector');
+        const additions = vectors.map(v => createShapeLayer({
+          mode: 'rect', x: v.x, y: v.y, w: v.w, h: v.h,
+          style: v.fill && v.stroke ? 'both' : v.stroke ? 'stroke' : 'fill',
+          fill: v.fill ?? '#000000', stroke: v.stroke ?? '#000000', strokeWidth: v.strokeWidth,
+          fillAlpha: 1, strokeAlpha: 1, cornerRadius: 0,
+          path: {d: v.d, w: v.w, h: v.h, fillRule: v.fillRule}
+        }, v.name));
+        setLayers(prev => [...prev, ...additions]);
+        setActiveLayerId(additions[additions.length - 1].id);
+        setSelection(null);
+        selectionMaskRef.current = null;
+        setEditTarget('layer');
+        setTool('move');
+        setStatus(`${additions.length} vector shape${additions.length === 1 ? '' : 's'} pasted`);
+        return;
+      }
       const files = Array.from(event.clipboardData?.items ?? [])
         .filter(item => item.type.startsWith('image/'))
         .map(item => item.getAsFile()).filter((file): file is File => file !== null);

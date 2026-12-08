@@ -1,6 +1,6 @@
 import React from "react";
 
-const IconLogo = ({ width = 140, height = 59 }) => {
+const IconLogo = ({ width = 140, height = 59, accentColor = "#ff0000" }) => {
   return (
     <svg
       version="1.0"
@@ -23,7 +23,7 @@ const IconLogo = ({ width = 140, height = 59 }) => {
           199 0 c109 0 197 4 195 8 -2 5 -50 118 -108 251 l-104 242 23 67 c35 100 142
           316 203 407 29 44 93 121 143 171 248 249 531 279 847 88 70 -43 72 -43 33 -9
           -59 50 -197 131 -286 165 -87 33 -226 60 -303 59 -28 0 -82 -7 -121 -14z"
-          fill="#ff0000"
+          fill={accentColor}
         />
         {/* 나머지 path는 검정색 */}
         <path

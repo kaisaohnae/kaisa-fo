@@ -1066,3 +1066,6 @@ body.photo-mode {
 .photo-options__apply { padding: 2px 9px; border: 1px solid var(--photo-border); border-radius: 3px; background: #2a2d31; color: #ddd; cursor: pointer; font-size: 12px; }
 .photo-options__apply.is-primary { background: #2f7de1; border-color: #2f7de1; color: #fff; }
 .photo-options__apply:hover { filter: brightness(1.15); }
+/* Every layer of a multiple selection is highlighted; the active one keeps a brighter border. */
+.photo-layer.is-selected { background: #2a4d73; border-color: #1a3550; }
+.photo-layer.is-selected.is-active { border-color: #5b9ad1; }
