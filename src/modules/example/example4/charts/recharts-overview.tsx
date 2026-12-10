@@ -68,7 +68,7 @@ export function CenterStockChart() {
         <YAxis tick={{fontSize: 11, fill: CHART_COLORS.text}} axisLine={false} tickLine={false} />
         <Tooltip
           contentStyle={tooltipStyle}
-          formatter={(value: number) => [`${value.toLocaleString('ko-KR')} PLT`, '잔여']}
+          formatter={(value) => [`${Number(value).toLocaleString('ko-KR')} PLT`, '잔여']}
         />
         <Bar dataKey="stock" name="잔여" fill={CHART_COLORS.ink} radius={[3, 3, 0, 0]} maxBarSize={36} />
       </BarChart>
@@ -89,7 +89,7 @@ export function OccupancyAreaChart() {
           tickLine={false}
           tickFormatter={(value) => `${value}%`}
         />
-        <Tooltip contentStyle={tooltipStyle} formatter={(value: number) => [`${value}%`, '점유']} />
+        <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`${value}%`, '점유']} />
         <Area
           type="monotone"
           dataKey="rate"
@@ -108,7 +108,7 @@ export function DelayReasonPieChart() {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <PieChart>
-        <Tooltip contentStyle={tooltipStyle} formatter={(value: number, name: string) => [`${value}건`, name]} />
+        <Tooltip contentStyle={tooltipStyle} formatter={(value, name) => [`${value}건`, name]} />
         <Legend iconType="circle" wrapperStyle={{fontSize: 12}} />
         <Pie
           data={DELAY_REASONS}
@@ -205,7 +205,7 @@ export function StockTreemapChart() {
       >
         <Tooltip
           contentStyle={tooltipStyle}
-          formatter={(value: number) => [`${value.toLocaleString('ko-KR')} PLT`, '잔여']}
+          formatter={(value) => [`${Number(value).toLocaleString('ko-KR')} PLT`, '잔여']}
         />
       </Treemap>
     </ResponsiveContainer>
