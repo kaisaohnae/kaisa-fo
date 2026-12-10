@@ -5,7 +5,7 @@ import {LOCALE_BOOTSTRAP_SCRIPT} from '@/i18n/locale-cookie';
 import type {Metadata} from 'next';
 import {Syne, DM_Sans} from 'next/font/google';
 import GoogleAnalytics from '@/components/layout/google-analytics';
-import GoogleAdsense from '@/components/layout/google-adsense';
+// import GoogleAdsense from '@/components/layout/google-adsense';
 import {UiAlert, UiLoading, UiPopup} from '@/ui-components';
 import ThemeProvider from '@/components/layout/theme-provider';
 import {THEME_STORAGE_KEY} from '@/store/use-theme-store';
@@ -59,7 +59,7 @@ export default function RootLayout({children}: Readonly<{children: React.ReactNo
   return (
     <html lang={DEFAULT_LOCALE} className={`${syne.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
-        <GoogleAdsense />
+        {/* <GoogleAdsense /> */}
       </head>
       <body>
         <script id="kaisa-init-1"
