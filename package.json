@@ -23,7 +23,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.2",
-    "typescript": "^7"
+    "typescript": "~6.0.3"
   },
   "dependencies": {
     "@bytemd/plugin-gfm": "^1.22.0",

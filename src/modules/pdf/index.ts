@@ -91,7 +91,7 @@ export async function pdfToJpg(file: File, quality = 0.85, scale = 2, onProgress
       });
     }
   } finally {
-    await pdf.destroy();
+    await pdf.loadingTask.destroy();
   }
 
   return results;
@@ -118,7 +118,7 @@ export async function compressPdf(file: File, quality = 0.7, scale = 1.25, onPro
       page.drawImage(image, {x: 0, y: 0, width: image.width, height: image.height});
     }
   } finally {
-    await pdf.destroy();
+    await pdf.loadingTask.destroy();
   }
 
   return pdfBlob(await out.save());

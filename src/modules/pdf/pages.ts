@@ -54,7 +54,7 @@ export async function renderPageThumbnails(
       });
     }
   } finally {
-    await pdf.destroy();
+    await pdf.loadingTask.destroy();
   }
 
   return results;
