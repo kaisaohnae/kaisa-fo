@@ -1,0 +1,219 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/02al-rlizxjdb.js"
+3:I[479520,["$2"],""]
+4:I[883661,["$2"],"default"]
+5:I[339756,["$2"],"default"]
+6:I[837457,["$2"],"default"]
+7:"/_next/static/chunks/2g2pc5vhvh--v.js"
+8:"/_next/static/chunks/153kluwzamcq_.js"
+9:"/_next/static/chunks/0btvqlf1psnab.js"
+a:"/_next/static/chunks/2ll9kkbr6nrnk.js"
+b:"/_next/static/chunks/3e7v1qbzkgask.js"
+c:I[522016,["$2","$7","$8","$9","$a","$b"],""]
+d:I[722067,["$2"],"default"]
+e:I[778481,["$2"],"default"]
+f:I[902105,["$2"],"default"]
+11:I[669033,["$2","$7","$8","$9","$a"],"LocaleProvider"]
+12:I[545872,["$2","$7","$8","$9","$a"],"default"]
+13:I[320683,["$2","$7","$8","$9","$a"],"default"]
+14:"/_next/static/chunks/2nllraa9qqjuh.js"
+15:I[86979,["$2","$7","$8","$9","$a","$14"],"default"]
+21:"ViewportBoundary"
+22:I[897367,["$2"],"$21"]
+24:"MetadataBoundary"
+25:I[897367,["$2"],"$24"]
+26:"$Sreact.suspense"
+28:I[168027,["$2"],"default",1]
+:HL["/_next/static/chunks/3tzsd54uzbd8f.css","style"]
+:HL["/_next/static/chunks/3xau-2enavhj9.css","style"]
+:HL["/_next/static/chunks/0souqbpzq6xbb.css","style"]
+:HL["/_next/static/chunks/1xra_60l-k8t4.css","style"]
+:HL["/_next/static/media/2b81eeca71e9850c-s.p.3vm0tq4e-zz_5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/0br7e7j26qkj3.css","style"]
+:HL["/_next/static/chunks/21i9-auhncr4a.css","style"]
+:HL["/_next/static/chunks/0z_31kp4nojhg.css","style"]
+1c:X
+1f:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L20","p":false,"v":null}}]]
+1d:[["children",{"s":{"n":"slug","t":"d","k":"flutter-08","s":[]},"h":512,"d":{"r":"$L1e","p":false,"v":"$1c"},"c":"$Q1f"}]]
+1a:[["children",{"s":"posts","h":512,"d":{"r":"$L1b","p":false,"v":"$1c"},"c":"$Q1d"}]]
+10:[["children",{"s":"(site)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3xau-2enavhj9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0souqbpzq6xbb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/1xra_60l-k8t4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2g2pc5vhvh--v.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/153kluwzamcq_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0btvqlf1psnab.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/2ll9kkbr6nrnk.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","div",null,{"className":"site-layout","children":[["$","$L12",null,{}],["$","$L13",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","error":"$15","errorStyles":[],"errorScripts":["$L16"],"template":"$L17","templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$L18","forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L19"]}]}]]}],"p":false,"v":null},"c":"$Q1a"}]]
+0:{"P":null,"c":["","posts","flutter-08",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3tzsd54uzbd8f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/02al-rlizxjdb.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ko","className":"kiT3Eq_variable _0jgVUW_variable","suppressHydrationWarning":true,"children":[["$","head",null,{}],["$","body",null,{"children":[["$","script",null,{"id":"kaisa-init-1","dangerouslySetInnerHTML":{"__html":"(function(){try{var t=null;document.cookie.split(';').forEach(function(c){var p=c.trim().split('=');if(p[0]==='kaisa-shared-theme')t=decodeURIComponent(p[1]||'');});document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();"}}],["$","script",null,{"id":"kaisa-locale-init","dangerouslySetInnerHTML":{"__html":"(function(){try{\nvar key='kaisa-shared-locale',entry=document.cookie.split(';').map(function(c){return c.trim();}).find(function(c){return c.indexOf(key+'=')===0;});\nvar l=entry?entry.slice(key.length+1):null;\nfunction valid(v){return /^(ko|en|zh|hi)$/.test(v||'');}\nif(!valid(l)){try{l=sessionStorage.getItem('kaisa-locale');}catch(e){}}\nif(!valid(l)){var a=[navigator.language].concat(navigator.languages||[]);l=null;for(var i=0;i<a.length;i++){var m=/^(ko|en|zh|hi)/i.exec(a[i]||'');if(m){l=m[1].toLowerCase();break;}}}\nvar determined=valid(l);if(!determined)l='ko';\nif(determined&&(!entry||entry.slice(key.length+1)!==l)){var h=location.hostname,d=h==='kaisa.co.kr'||h.endsWith('.kaisa.co.kr')?'; domain=kaisa.co.kr':'';document.cookie=key+'='+l+'; max-age=2592000; path=/; samesite=lax'+d;}\ndocument.documentElement.lang=l;\n}catch(e){document.documentElement.lang='ko';}})();"}}],[["$","$L3",null,{"src":"https://www.googletagmanager.com/gtag/js?id=G-2281QQ6XP4","strategy":"afterInteractive"}],["$","$L3",null,{"id":"google-analytics","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2281QQ6XP4');\n        "}]],["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"error-page","children":["$","div",null,{"className":"error-page__inner","children":[["$","p",null,{"className":"error-page__code","children":"404"}],["$","h1",null,{"className":"error-page__title","children":"Page Not Found"}],["$","p",null,{"className":"error-page__desc","children":["요청하신 페이지를 찾을 수 없습니다.",["$","br",null,{}],"주소가 변경되었거나 삭제된 페이지일 수 있습니다."]}],["$","$Lc",null,{"href":"/","className":"error-page__cta","children":"HOME"}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0z_31kp4nojhg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":"$L27"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$28",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3tzsd54uzbd8f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"w5QmGDwTIvAP4SSiV4Vpo"}
+29:I[44604,["$2","$7","$8","$9","$a"],"default"]
+2b:I[897367,["$2"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/_next/static/chunks/2nllraa9qqjuh.js","async":true,"nonce":"$undefined"}]
+17:["$","$L6",null,{}]
+18:[["$","div",null,{"className":"error-page","children":["$","div",null,{"className":"error-page__inner","children":[["$","p",null,{"className":"error-page__code","children":"404"}],["$","h1",null,{"className":"error-page__title","children":"Page Not Found"}],["$","p",null,{"className":"error-page__desc","children":["요청하신 페이지를 찾을 수 없습니다.",["$","br",null,{}],"주소가 변경되었거나 삭제된 페이지일 수 있습니다."]}],["$","$Lc",null,{"href":"/","className":"error-page__cta","children":"HOME"}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0z_31kp4nojhg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]]
+19:["$","$L29",null,{}]
+1b:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+1e:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+20:["$","$1","c",{"children":["$L2a",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0br7e7j26qkj3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/21i9-auhncr4a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3e7v1qbzkgask.js","async":true,"nonce":"$undefined"}]],["$","$L2b",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+1c:C
+2d:T2b4a,<h1>ThemeData로 머티리얼 디자인 토큰</h1>
+<blockquote>
+<p>요약: 색과 글자 크기는 위젯마다 박지 말고 ThemeData 한곳으로 모은다.</p>
+</blockquote>
+<hr>
+<h2>1. 왜 / 언제</h2>
+<p>버튼마다 hex를 적으면 다크모드와 리브랜드가 화면 수만큼의 수정이 된다. 테마는 장식이 아니다. <strong>앱이 공유하는 색·글자·모양 계약</strong>이다.</p>
+<p>머티리얼은 그 계약을 <code>ThemeData</code>로 내려 준다. 위젯 트리 아래는 <code>Theme.of(context)</code>로 읽는다. 새 화면은 토큰만 쓰면 된다.</p>
+<p>이 글을 쓰는 시점은 화면을 여러 장 만들기 시작한 때다. 첫 버튼 색을 고치기 전에 루트 테마를 고정한다.</p>
+<hr>
+<h2>2. 핵심</h2>
+<p><code>MaterialApp</code>이 테마를 트리에 심는다. <code>theme</code>은 라이트, <code>darkTheme</code>은 다크다. <code>themeMode</code>가 어느 쪽을 쓸지 고른다.</p>
+<p><code>ColorScheme</code>이 색의 역할이다. primary, surface, onSurface처럼 <strong>역할 이름</strong>으로 부른다. “이 버튼은 #0B6E4F”가 아니라 “이 버튼은 primary”다.</p>
+<p><code>TextTheme</code>이 글자 단계다. 제목·본문·캡션 크기를 위젯마다 숫자로 두지 않는다. 시스템 글자 확대에 대비해 overflow를 설계한다.</p>
+<p>컴포넌트 테마(<code>AppBarTheme</code>, <code>FilledButtonTheme</code> 등)는 위젯 종류의 기본 모양이다. 한 화면만 예외가 필요하면 그 서브트리에서 <code>Theme</code>으로 덮는다. 예외를 기본값으로 올리지 않는다.</p>
+<p>Cupertino는 iOS 느낌을 낼 때 쓴다. 한 앱에서 Material 내비게이션과 Cupertino 내비게이션을 섞으면 제스처·앱바가 흔들린다. <strong>주 디자인 언어를 하나</strong> 고른다.</p>
+<p>최근 Flutter는 Material 3가 기본인 경우가 많다. <code>ColorScheme.fromSeed</code>로 시드 색 하나에서 역할 색을 만든다.</p>
+<hr>
+<h2>3. 예제</h2>
+<h3>루트 테마</h3>
+<pre><code class="hljs language-dart"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">App</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">StatelessWidget</span> </span>{
+  <span class="hljs-keyword">const</span> <span class="hljs-title class_">App</span>({<span class="hljs-keyword">super</span>.key});
+
+  <span class="hljs-meta">@override</span>
+  <span class="hljs-title class_">Widget</span> <span class="hljs-title function_">build</span>(<span class="hljs-title class_">BuildContext</span> context) {
+    <span class="hljs-keyword">const</span> <span class="hljs-title class_">Color</span> seed = <span class="hljs-title class_">Color</span>(<span class="hljs-number">0xFF0B6E4F</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">MaterialApp</span>(
+      theme: <span class="hljs-title class_">ThemeData</span>(
+        colorScheme: <span class="hljs-title class_">ColorScheme</span>.<span class="hljs-title function_">fromSeed</span>(seedColor: seed),
+        useMaterial3: <span class="hljs-keyword">true</span>,
+      ),
+      darkTheme: <span class="hljs-title class_">ThemeData</span>(
+        colorScheme: <span class="hljs-title class_">ColorScheme</span>.<span class="hljs-title function_">fromSeed</span>(
+          seedColor: seed,
+          brightness: <span class="hljs-title class_">Brightness</span>.dark,
+        ),
+        useMaterial3: <span class="hljs-keyword">true</span>,
+      ),
+      themeMode: <span class="hljs-title class_">ThemeMode</span>.system,
+      home: <span class="hljs-keyword">const</span> <span class="hljs-title class_">HomePage</span>(),
+    );
+  }
+}</code></pre>
+<p>시드만 공유하면 라이트·다크가 같은 브랜드를 유지한다. 시스템 설정을 따르려면 <code>ThemeMode.system</code>이다.</p>
+<h3>토큰으로 그리기</h3>
+<pre><code class="hljs language-dart"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">StatusCard</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">StatelessWidget</span> </span>{
+  <span class="hljs-keyword">const</span> <span class="hljs-title class_">StatusCard</span>({<span class="hljs-keyword">super</span>.key, <span class="hljs-keyword">required</span> <span class="hljs-keyword">this</span>.label});
+
+  <span class="hljs-keyword">final</span> <span class="hljs-title class_">String</span> label;
+
+  <span class="hljs-meta">@override</span>
+  <span class="hljs-title class_">Widget</span> <span class="hljs-title function_">build</span>(<span class="hljs-title class_">BuildContext</span> context) {
+    <span class="hljs-keyword">final</span> <span class="hljs-title class_">ColorScheme</span> colors = <span class="hljs-title class_">Theme</span>.<span class="hljs-title function_">of</span>(context).colorScheme;
+    <span class="hljs-keyword">final</span> <span class="hljs-title class_">TextTheme</span> texts = <span class="hljs-title class_">Theme</span>.<span class="hljs-title function_">of</span>(context).textTheme;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Card</span>(
+      color: colors.surfaceContainerHighest,
+      child: <span class="hljs-title class_">Padding</span>(
+        padding: <span class="hljs-keyword">const</span> <span class="hljs-title class_">EdgeInsets</span>.<span class="hljs-title function_">all</span>(<span class="hljs-number">16</span>),
+        child: <span class="hljs-title class_">Text</span>(
+          label,
+          style: texts.titleMedium?.<span class="hljs-title function_">copyWith</span>(color: colors.onSurface),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+<p>hex가 없다. 다크모드로 바뀌면 <code>ColorScheme</code>이 바뀌고 이 카드도 따라간다.</p>
+<h3>타이포와 컴포넌트</h3>
+<pre><code class="hljs language-dart"><span class="hljs-title class_">ThemeData</span> <span class="hljs-title function_">_buildTheme</span>(<span class="hljs-title class_">Brightness</span> brightness) {
+  <span class="hljs-keyword">final</span> <span class="hljs-title class_">ColorScheme</span> scheme = <span class="hljs-title class_">ColorScheme</span>.<span class="hljs-title function_">fromSeed</span>(
+    seedColor: <span class="hljs-keyword">const</span> <span class="hljs-title class_">Color</span>(<span class="hljs-number">0xFF0B6E4F</span>),
+    brightness: brightness,
+  );
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">ThemeData</span>(
+    colorScheme: scheme,
+    useMaterial3: <span class="hljs-keyword">true</span>,
+    textTheme: <span class="hljs-keyword">const</span> <span class="hljs-title class_">TextTheme</span>(
+      titleLarge: <span class="hljs-title class_">TextStyle</span>(fontSize: <span class="hljs-number">22</span>, fontWeight: <span class="hljs-title class_">FontWeight</span>.w600),
+      bodyMedium: <span class="hljs-title class_">TextStyle</span>(fontSize: <span class="hljs-number">16</span>, height: <span class="hljs-number">1.4</span>),
+    ),
+    appBarTheme: <span class="hljs-title class_">AppBarTheme</span>(
+      backgroundColor: scheme.surface,
+      foregroundColor: scheme.onSurface,
+      elevation: <span class="hljs-number">0</span>,
+    ),
+    filledButtonTheme: <span class="hljs-title class_">FilledButtonThemeData</span>(
+      style: <span class="hljs-title class_">FilledButton</span>.<span class="hljs-title function_">styleFrom</span>(
+        minimumSize: <span class="hljs-keyword">const</span> <span class="hljs-title class_">Size</span>.<span class="hljs-title function_">fromHeight</span>(<span class="hljs-number">48</span>),
+      ),
+    ),
+  );
+}</code></pre>
+<p>버튼 최소 높이는 터치 영역이다. 화면마다 <code>height: 48</code>을 반복하지 않는다.</p>
+<p>한 화면만 강조색을 바꾸려면 그 아래만 덮는다.</p>
+<pre><code class="hljs language-dart"><span class="hljs-title class_">Theme</span>(
+  data: <span class="hljs-title class_">Theme</span>.<span class="hljs-title function_">of</span>(context).<span class="hljs-title function_">copyWith</span>(
+    colorScheme: <span class="hljs-title class_">Theme</span>.<span class="hljs-title function_">of</span>(context).colorScheme.<span class="hljs-title function_">copyWith</span>(
+      primary: <span class="hljs-keyword">const</span> <span class="hljs-title class_">Color</span>(<span class="hljs-number">0xFFB45309</span>),
+    ),
+  ),
+  child: <span class="hljs-keyword">const</span> <span class="hljs-title class_">DangerActions</span>(),
+)</code></pre>
+<h3>접근성</h3>
+<p>글자 배율이 커져도 한 줄 제목이 깨지지 않게 <code>overflow</code>와 <code>maxLines</code>를 둔다. 대비는 <code>onPrimary</code> / <code>onSurface</code> 쌍을 쓰면 시드에서 만든 역할 색이 맞춰 준다. 임의의 회색을 surface 위에 올리지 않는다.</p>
+<pre><code class="hljs language-dart"><span class="hljs-title class_">Text</span>(
+  title,
+  maxLines: <span class="hljs-number">2</span>,
+  overflow: <span class="hljs-title class_">TextOverflow</span>.ellipsis,
+  style: <span class="hljs-title class_">Theme</span>.<span class="hljs-title function_">of</span>(context).textTheme.titleLarge,
+)</code></pre>
+<hr>
+<h2>4. 흔한 실수</h2>
+<table>
+<thead>
+<tr>
+<th>실수</th>
+<th>결과</th>
+<th>대안</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>위젯마다 hex</td>
+<td>다크모드·리브랜드 실패</td>
+<td><code>colorScheme</code></td>
+</tr>
+<tr>
+<td><code>Colors.black</code>을 본문에</td>
+<td>다크에서 안 보임</td>
+<td><code>onSurface</code></td>
+</tr>
+<tr>
+<td>화면마다 <code>TextStyle(fontSize: 14)</code></td>
+<td>단계가 무너짐</td>
+<td><code>textTheme</code></td>
+</tr>
+<tr>
+<td>Material/Cupertino 혼용</td>
+<td>내비게이션 패턴 붕괴</td>
+<td>주 언어 하나</td>
+</tr>
+<tr>
+<td>예외 스타일을 루트에 올림</td>
+<td>전역이 오염된다</td>
+<td>로컬 <code>Theme</code></td>
+</tr>
+</tbody></table>
+<p><code>Theme.of(context)</code>는 <code>MaterialApp</code> 아래에서만 안전하다. 테스트나 미리보기에서 앱 없이 위젯을 올리면 테마가 없을 수 있다. 그때는 <code>MaterialApp</code>으로 감싼다.</p>
+<p>색을 애니메이션할 때도 토큰을 읽은 뒤 보간한다. 하드코딩 두 색을 보간하면 테마와 어긋난다.</p>
+<hr>
+<h2>정리</h2>
+<p>디자인은 화면 장식이 아니다. <strong>ColorScheme + TextTheme 계약</strong>이다. 위젯은 역할 이름만 쓰고, 값은 루트 <code>ThemeData</code>가 들고 있다.</p>
+<hr>
+<h2>연습</h2>
+<ol>
+<li><code>ColorScheme.fromSeed</code>로 라이트·다크 테마를 루트에 둔다.</li>
+<li>카드와 제목에서 hex를 제거하고 <code>Theme.of</code>로 바꾼다.</li>
+<li><code>FilledButtonTheme</code>으로 최소 높이를 통일한다.</li>
+<li>시스템 글자 크기를 키운 뒤 제목 overflow를 확인한다.</li>
+</ol>
+2a:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BlogPosting\",\"headline\":\"ThemeData로 머티리얼 디자인 토큰\",\"description\":\"색과 글자 크기는 위젯마다 박지 말고 ThemeData 한곳으로 모은다.\",\"datePublished\":\"2026-04-15\",\"url\":\"https://kaisa.co.kr/posts/flutter-08/\",\"author\":{\"@type\":\"Organization\",\"name\":\"Kaisa\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Kaisa\",\"url\":\"https://kaisa.co.kr/\"},\"articleSection\":\"flutter\",\"keywords\":\"flutter\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Kaisa\",\"item\":\"https://kaisa.co.kr/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Posts\",\"item\":\"https://kaisa.co.kr/posts/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"ThemeData로 머티리얼 디자인 토큰\",\"item\":\"https://kaisa.co.kr/posts/flutter-08/\"}]}]}"}}],["$","main",null,{"className":"blog-main","children":["$","div",null,{"className":"site-shell","children":["$","article",null,{"className":"blog-post site-shell__inner","children":[["$","$Lc",null,{"href":"/posts/","className":"blog-post__back","children":"← 목록으로"}],["$","div",null,{"className":"blog-post__meta","children":["$","span",null,{"children":"2026-04-15"}]}],["$","h1",null,{"className":"blog-post__title","children":"ThemeData로 머티리얼 디자인 토큰"}],["$","div",null,{"className":"blog-post__body blog-post__body--markdown","children":["$","div",null,{"className":"markdown-body","dangerouslySetInnerHTML":{"__html":"$2d"}}]}],"$L2e","$L2f"]}]}]}]]
+30:I[644398,["$2","$7","$8","$9","$a","$b"],"default"]
+2e:["$","$L30",null,{"pathKey":"flutter-08"}]
+2f:["$","nav",null,{"className":"blog-post__footer-nav","aria-label":"포스트 이동","children":[["$","div",null,{"className":"blog-post__adjacent","children":[["$","$Lc",null,{"href":"/posts/flutter-07/","className":"blog-post__adjacent-link blog-post__adjacent-link--prev","children":[["$","span",null,{"className":"blog-post__adjacent-label","children":"이전 글"}],["$","span",null,{"className":"blog-post__adjacent-title","children":"리스트·키·성능의 기본"}]]}],["$","$Lc",null,{"href":"/posts/flutter-09/","className":"blog-post__adjacent-link blog-post__adjacent-link--next","children":[["$","span",null,{"className":"blog-post__adjacent-label","children":"다음 글"}],["$","span",null,{"className":"blog-post__adjacent-title","children":"로컬 저장·설정 영속화"}]]}]]}],["$","$Lc",null,{"href":"/posts/","className":"blog-post__back blog-post__back--footer","children":"← 목록으로"}]]}]
+23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+31:I[27201,["$2"],"IconMark"]
+27:[["$","title","0",{"children":"ThemeData로 머티리얼 디자인 토큰 · Kaisa"}],["$","meta","1",{"name":"description","content":"색과 글자 크기는 위젯마다 박지 말고 ThemeData 한곳으로 모은다."}],["$","meta","2",{"name":"application-name","content":"Kaisa"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","meta","4",{"name":"naver-site-verification","content":"4bc13b857695ff44988c260cb26124eedbcda90e"}],["$","link","5",{"rel":"canonical","href":"https://kaisa.co.kr/posts/flutter-08/"}],["$","meta","6",{"property":"og:title","content":"ThemeData로 머티리얼 디자인 토큰 · Kaisa"}],["$","meta","7",{"property":"og:description","content":"색과 글자 크기는 위젯마다 박지 말고 ThemeData 한곳으로 모은다."}],["$","meta","8",{"property":"og:url","content":"https://kaisa.co.kr/posts/flutter-08/"}],["$","meta","9",{"property":"og:site_name","content":"Kaisa"}],["$","meta","10",{"property":"og:locale","content":"ko_KR"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary"}],["$","meta","13",{"name":"twitter:title","content":"ThemeData로 머티리얼 디자인 토큰 · Kaisa"}],["$","meta","14",{"name":"twitter:description","content":"색과 글자 크기는 위젯마다 박지 말고 ThemeData 한곳으로 모은다."}],["$","link","15",{"rel":"shortcut icon","href":"/img/common/favicon.ico"}],["$","link","16",{"rel":"icon","href":"/img/common/favicon.ico"}],["$","link","17",{"rel":"apple-touch-icon","href":"/img/common/favicon.ico"}],["$","$L31","18",{}]]
+2c:null

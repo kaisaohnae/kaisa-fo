@@ -1,0 +1,213 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/02al-rlizxjdb.js"
+3:I[479520,["$2"],""]
+4:I[883661,["$2"],"default"]
+5:I[339756,["$2"],"default"]
+6:I[837457,["$2"],"default"]
+7:"/_next/static/chunks/2g2pc5vhvh--v.js"
+8:"/_next/static/chunks/153kluwzamcq_.js"
+9:"/_next/static/chunks/0btvqlf1psnab.js"
+a:"/_next/static/chunks/2ll9kkbr6nrnk.js"
+b:"/_next/static/chunks/3e7v1qbzkgask.js"
+c:I[522016,["$2","$7","$8","$9","$a","$b"],""]
+d:I[722067,["$2"],"default"]
+e:I[778481,["$2"],"default"]
+f:I[902105,["$2"],"default"]
+11:I[669033,["$2","$7","$8","$9","$a"],"LocaleProvider"]
+12:I[545872,["$2","$7","$8","$9","$a"],"default"]
+13:I[320683,["$2","$7","$8","$9","$a"],"default"]
+14:"/_next/static/chunks/2nllraa9qqjuh.js"
+15:I[86979,["$2","$7","$8","$9","$a","$14"],"default"]
+21:"ViewportBoundary"
+22:I[897367,["$2"],"$21"]
+24:"MetadataBoundary"
+25:I[897367,["$2"],"$24"]
+26:"$Sreact.suspense"
+28:I[168027,["$2"],"default",1]
+:HL["/_next/static/chunks/3tzsd54uzbd8f.css","style"]
+:HL["/_next/static/chunks/3xau-2enavhj9.css","style"]
+:HL["/_next/static/chunks/0souqbpzq6xbb.css","style"]
+:HL["/_next/static/chunks/1xra_60l-k8t4.css","style"]
+:HL["/_next/static/media/2b81eeca71e9850c-s.p.3vm0tq4e-zz_5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/0br7e7j26qkj3.css","style"]
+:HL["/_next/static/chunks/21i9-auhncr4a.css","style"]
+:HL["/_next/static/chunks/0z_31kp4nojhg.css","style"]
+1c:X
+1f:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L20","p":false,"v":null}}]]
+1d:[["children",{"s":{"n":"slug","t":"d","k":"wpf-04","s":[]},"h":512,"d":{"r":"$L1e","p":false,"v":"$1c"},"c":"$Q1f"}]]
+1a:[["children",{"s":"posts","h":512,"d":{"r":"$L1b","p":false,"v":"$1c"},"c":"$Q1d"}]]
+10:[["children",{"s":"(site)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3xau-2enavhj9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0souqbpzq6xbb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/1xra_60l-k8t4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2g2pc5vhvh--v.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/153kluwzamcq_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0btvqlf1psnab.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/2ll9kkbr6nrnk.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","div",null,{"className":"site-layout","children":[["$","$L12",null,{}],["$","$L13",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","error":"$15","errorStyles":[],"errorScripts":["$L16"],"template":"$L17","templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$L18","forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L19"]}]}]]}],"p":false,"v":null},"c":"$Q1a"}]]
+0:{"P":null,"c":["","posts","wpf-04",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3tzsd54uzbd8f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/02al-rlizxjdb.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ko","className":"kiT3Eq_variable _0jgVUW_variable","suppressHydrationWarning":true,"children":[["$","head",null,{}],["$","body",null,{"children":[["$","script",null,{"id":"kaisa-init-1","dangerouslySetInnerHTML":{"__html":"(function(){try{var t=null;document.cookie.split(';').forEach(function(c){var p=c.trim().split('=');if(p[0]==='kaisa-shared-theme')t=decodeURIComponent(p[1]||'');});document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();"}}],["$","script",null,{"id":"kaisa-locale-init","dangerouslySetInnerHTML":{"__html":"(function(){try{\nvar key='kaisa-shared-locale',entry=document.cookie.split(';').map(function(c){return c.trim();}).find(function(c){return c.indexOf(key+'=')===0;});\nvar l=entry?entry.slice(key.length+1):null;\nfunction valid(v){return /^(ko|en|zh|hi)$/.test(v||'');}\nif(!valid(l)){try{l=sessionStorage.getItem('kaisa-locale');}catch(e){}}\nif(!valid(l)){var a=[navigator.language].concat(navigator.languages||[]);l=null;for(var i=0;i<a.length;i++){var m=/^(ko|en|zh|hi)/i.exec(a[i]||'');if(m){l=m[1].toLowerCase();break;}}}\nvar determined=valid(l);if(!determined)l='ko';\nif(determined&&(!entry||entry.slice(key.length+1)!==l)){var h=location.hostname,d=h==='kaisa.co.kr'||h.endsWith('.kaisa.co.kr')?'; domain=kaisa.co.kr':'';document.cookie=key+'='+l+'; max-age=2592000; path=/; samesite=lax'+d;}\ndocument.documentElement.lang=l;\n}catch(e){document.documentElement.lang='ko';}})();"}}],[["$","$L3",null,{"src":"https://www.googletagmanager.com/gtag/js?id=G-2281QQ6XP4","strategy":"afterInteractive"}],["$","$L3",null,{"id":"google-analytics","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2281QQ6XP4');\n        "}]],["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"error-page","children":["$","div",null,{"className":"error-page__inner","children":[["$","p",null,{"className":"error-page__code","children":"404"}],["$","h1",null,{"className":"error-page__title","children":"Page Not Found"}],["$","p",null,{"className":"error-page__desc","children":["요청하신 페이지를 찾을 수 없습니다.",["$","br",null,{}],"주소가 변경되었거나 삭제된 페이지일 수 있습니다."]}],["$","$Lc",null,{"href":"/","className":"error-page__cta","children":"HOME"}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0z_31kp4nojhg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":"$L27"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$28",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3tzsd54uzbd8f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"w5QmGDwTIvAP4SSiV4Vpo"}
+29:I[44604,["$2","$7","$8","$9","$a"],"default"]
+2b:I[897367,["$2"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/_next/static/chunks/2nllraa9qqjuh.js","async":true,"nonce":"$undefined"}]
+17:["$","$L6",null,{}]
+18:[["$","div",null,{"className":"error-page","children":["$","div",null,{"className":"error-page__inner","children":[["$","p",null,{"className":"error-page__code","children":"404"}],["$","h1",null,{"className":"error-page__title","children":"Page Not Found"}],["$","p",null,{"className":"error-page__desc","children":["요청하신 페이지를 찾을 수 없습니다.",["$","br",null,{}],"주소가 변경되었거나 삭제된 페이지일 수 있습니다."]}],["$","$Lc",null,{"href":"/","className":"error-page__cta","children":"HOME"}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0z_31kp4nojhg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]]
+19:["$","$L29",null,{}]
+1b:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+1e:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+20:["$","$1","c",{"children":["$L2a",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0br7e7j26qkj3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/21i9-auhncr4a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3e7v1qbzkgask.js","async":true,"nonce":"$undefined"}]],["$","$L2b",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+1c:C
+2d:T31eb,<h1>스타일·리소스·테마 관리</h1>
+<blockquote>
+<p>요약: ResourceDictionary에 색과 스타일을 모아 StaticResource/DynamicResource로 참조하고, 파일 분리로 테마를 운영하는 방법을 정리한다.</p>
+</blockquote>
+<hr>
+<h2>1. 왜 리소스인가</h2>
+<p>창마다 <code>Background=&quot;#0B6E4F&quot;</code>를 복사하면 브랜드 색을 바꿀 때 누락이 생긴다. WPF는 <strong>키로 찾는 리소스 사전</strong>에 브러시·스타일·템플릿을 둔다. 화면은 키만 참조한다.</p>
+<p>언제 사전을 나누는가.</p>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>위치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이 버튼만</td>
+<td>컨트롤 <code>Resources</code></td>
+</tr>
+<tr>
+<td>이 창만</td>
+<td><code>Window.Resources</code></td>
+</tr>
+<tr>
+<td>앱 전역 색·기본 버튼</td>
+<td><code>App.xaml</code> 또는 병합 사전</td>
+</tr>
+<tr>
+<td>라이트/다크 전환</td>
+<td>테마별 <code>ResourceDictionary</code> + <code>DynamicResource</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. 핵심 개념</h2>
+<table>
+<thead>
+<tr>
+<th>개념</th>
+<th>한 줄</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x:Key</code></td>
+<td>사전에서 리소스를 찾는 이름</td>
+</tr>
+<tr>
+<td><code>StaticResource</code></td>
+<td>로드 시 한 번 해석. 일반 색·스타일</td>
+</tr>
+<tr>
+<td><code>DynamicResource</code></td>
+<td>런타임에 키가 바뀌면 다시 적용. 테마 전환</td>
+</tr>
+<tr>
+<td><code>Style</code></td>
+<td>같은 타입에 Setter로 속성을 묶는다</td>
+</tr>
+<tr>
+<td><code>TargetType</code></td>
+<td>키 없이 그 타입 전체에 암시 스타일</td>
+</tr>
+<tr>
+<td><code>MergedDictionaries</code></td>
+<td>여러 <code>.xaml</code> 사전을 한곳으로 합친다</td>
+</tr>
+</tbody></table>
+<p><code>StaticResource</code>가 더 싸다. 실행 중 색을 갈아끼울 때만 <code>DynamicResource</code>를 쓴다. 없는 키는 로드 시 예외(<code>Static</code>) 또는 빈 값(<code>Dynamic</code>)으로 나타난다.</p>
+<hr>
+<h2>3. 동작하는 예: 색과 버튼 스타일</h2>
+<p><code>Resources/Colors.xaml</code>:</p>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span>
+                    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Color</span> <span class="hljs-attr">x:Key</span>=<span class="hljs-string">&quot;PrimaryColor&quot;</span>&gt;</span>#0B6E4F<span class="hljs-tag">&lt;/<span class="hljs-name">Color</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">SolidColorBrush</span> <span class="hljs-attr">x:Key</span>=<span class="hljs-string">&quot;PrimaryBrush&quot;</span> <span class="hljs-attr">Color</span>=<span class="hljs-string">&quot;{StaticResource PrimaryColor}&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">SolidColorBrush</span> <span class="hljs-attr">x:Key</span>=<span class="hljs-string">&quot;SurfaceBrush&quot;</span> <span class="hljs-attr">Color</span>=<span class="hljs-string">&quot;#F4F7F6&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">SolidColorBrush</span> <span class="hljs-attr">x:Key</span>=<span class="hljs-string">&quot;TextBrush&quot;</span> <span class="hljs-attr">Color</span>=<span class="hljs-string">&quot;#1A1A1A&quot;</span> /&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span></code></pre>
+<p><code>Resources/Controls.xaml</code>:</p>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span>
+                    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Style</span> <span class="hljs-attr">TargetType</span>=<span class="hljs-string">&quot;Button&quot;</span>&gt;</span><span class="language-css">
+    &lt;Setter Property=&quot;<span class="hljs-attribute">Padding</span>&quot; Value=&quot;<span class="hljs-number">12</span>,<span class="hljs-number">6</span>&quot; /&gt;
+    &lt;Setter Property=&quot;<span class="hljs-attribute">Margin</span>&quot; Value=&quot;<span class="hljs-number">4</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>&quot; /&gt;
+    &lt;Setter Property=&quot;<span class="hljs-attribute">Background</span>&quot; Value=&quot;{StaticResource PrimaryBrush}&quot; /&gt;
+    &lt;Setter Property=&quot;Foreground&quot; Value=&quot;White&quot; /&gt;
+    &lt;Setter Property=&quot;BorderThickness&quot; Value=&quot;<span class="hljs-number">0</span>&quot; /&gt;
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">Style</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Style</span> <span class="hljs-attr">x:Key</span>=<span class="hljs-string">&quot;GhostButton&quot;</span> <span class="hljs-attr">TargetType</span>=<span class="hljs-string">&quot;Button&quot;</span> <span class="hljs-attr">BasedOn</span>=<span class="hljs-string">&quot;{StaticResource {x:Type Button}}&quot;</span>&gt;</span><span class="language-css">
+    &lt;Setter Property=&quot;<span class="hljs-attribute">Background</span>&quot; Value=&quot;Transparent&quot; /&gt;
+    &lt;Setter Property=&quot;Foreground&quot; Value=&quot;{StaticResource PrimaryBrush}&quot; /&gt;
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">Style</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span></code></pre>
+<p><code>BasedOn</code>으로 기본 버튼에서 일부만 덮는다. <code>GhostButton</code>은 키가 있으므로 명시적으로 적용한다.</p>
+<p><code>App.xaml</code>:</p>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Application</span> <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;MyApp.App&quot;</span>
+             <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span>
+             <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>
+             <span class="hljs-attr">StartupUri</span>=<span class="hljs-string">&quot;Views/MainWindow.xaml&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Application.Resources</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;Resources/Colors.xaml&quot;</span> /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;Resources/Controls.xaml&quot;</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Application.Resources</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Application</span>&gt;</span></code></pre>
+<p>병합 순서가 중요하다. <code>Controls.xaml</code>이 <code>PrimaryBrush</code>를 쓰므로 <strong>색 사전을 먼저</strong> 넣는다.</p>
+<p>창에서:</p>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Grid</span> <span class="hljs-attr">Background</span>=<span class="hljs-string">&quot;{StaticResource SurfaceBrush}&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">StackPanel</span> <span class="hljs-attr">Margin</span>=<span class="hljs-string">&quot;16&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">TextBlock</span> <span class="hljs-attr">Text</span>=<span class="hljs-string">&quot;제목&quot;</span> <span class="hljs-attr">Foreground</span>=<span class="hljs-string">&quot;{StaticResource TextBrush}&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;저장&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;취소&quot;</span> <span class="hljs-attr">Style</span>=<span class="hljs-string">&quot;{StaticResource GhostButton}&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">StackPanel</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span></code></pre>
+<p>첫 <code>Button</code>은 <code>TargetType=&quot;Button&quot;</code> 암시 스타일이 적용된다. 둘째는 <code>GhostButton</code> 키를 지정한다.</p>
+<hr>
+<h2>4. 테마 전환</h2>
+<p>다크 사전 <code>Resources/Colors.Dark.xaml</code>에 같은 <strong>키 이름</strong>으로 다른 <code>Color</code>를 둔다. 런타임에 <code>MergedDictionaries</code>의 해당 항목을 교체한다.</p>
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> appDict = Application.Current.Resources.MergedDictionaries;
+<span class="hljs-keyword">var</span> old = appDict.First(d =&gt; d.Source?.OriginalString.Contains(<span class="hljs-string">&quot;Colors&quot;</span>) == <span class="hljs-literal">true</span>);
+appDict.Remove(old);
+appDict.Insert(<span class="hljs-number">0</span>, <span class="hljs-keyword">new</span> ResourceDictionary
+{
+    Source = <span class="hljs-keyword">new</span> Uri(<span class="hljs-string">&quot;Resources/Colors.Dark.xaml&quot;</span>, UriKind.Relative),
+});</code></pre>
+<p>브러시 참조는 <code>DynamicResource</code>여야 교체가 화면에 반영된다.</p>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">TextBlock</span> <span class="hljs-attr">Foreground</span>=<span class="hljs-string">&quot;{DynamicResource TextBrush}&quot;</span> /&gt;</span></code></pre>
+<p>키 이름을 테마마다 다르게 만들면 화면 XAML을 다 고쳐야 한다. <strong>같은 키, 다른 값</strong>이 테마의 규칙이다.</p>
+<hr>
+<h2>5. 주의 / 흔한 실수</h2>
+<ul>
+<li><strong>병합 순서 반대로.</strong> 스타일이 색보다 먼저면 <code>StaticResource PrimaryBrush</code>를 못 찾는다.</li>
+<li><strong>암시 스타일(<code>TargetType</code>만)을 서드파티 컨트롤에 광역 적용.</strong> 라이브러리 버튼까지 브랜드 색이 덮인다. 앱 컨트롤만 키 스타일로 제한하는 편이 안전하다.</li>
+<li><strong>테마는 <code>StaticResource</code>로 색을 고정.</strong> 사전을 갈아도 이미 해석된 값이 남는다. 전환 대상은 <code>DynamicResource</code>.</li>
+<li><strong><code>Style</code> 안에서 같은 사전의 키를 <code>DynamicResource</code>로 순환 참조.</strong> 로드가 실패한다.</li>
+<li><strong>창 <code>Resources</code>에 앱과 같은 키를 다시 정의.</strong> 가까운 사전이 이긴다. 의도가 아니면 중복 키를 만들지 않는다.</li>
+</ul>
+<hr>
+<h2>정리</h2>
+<p>WPF UI 일관성은 창을 하나씩 고치는 일이 아니라 <strong>리소스 사전을 시스템으로 두는 일</strong>이다.</p>
+<ul>
+<li>색·간격 → <code>Colors.xaml</code> 키</li>
+<li>컨트롤 기본 모습 → <code>Style</code> + <code>MergedDictionaries</code></li>
+<li>테마 → 같은 키 + <code>DynamicResource</code> + 사전 교체</li>
+</ul>
+<hr>
+<h2>연습</h2>
+<ol>
+<li><code>PrimaryBrush</code> 색을 바꾸고 저장·암시 스타일 버튼이 같이 바뀌는지 확인한다.</li>
+<li><code>GhostButton</code>만 테두리를 추가해 기본 버튼과 구분되게 한다.</li>
+<li><code>Colors.Dark.xaml</code>을 만들고 <code>TextBrush</code>를 밝은 색으로 둔 뒤, 버튼을 눌러 사전을 교체해 본다 (<code>DynamicResource</code> 필요).</li>
+</ol>
+2a:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BlogPosting\",\"headline\":\"스타일·리소스·테마 관리\",\"description\":\"ResourceDictionary에 색과 스타일을 모아 StaticResource/DynamicResource로 참조하고, 파일 분리로 테마를 운영하는 방법을 정리한다.\",\"datePublished\":\"2024-10-28\",\"url\":\"https://kaisa.co.kr/posts/wpf-04/\",\"author\":{\"@type\":\"Organization\",\"name\":\"Kaisa\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Kaisa\",\"url\":\"https://kaisa.co.kr/\"},\"articleSection\":\"wpf\",\"keywords\":\"wpf\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Kaisa\",\"item\":\"https://kaisa.co.kr/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Posts\",\"item\":\"https://kaisa.co.kr/posts/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"스타일·리소스·테마 관리\",\"item\":\"https://kaisa.co.kr/posts/wpf-04/\"}]}]}"}}],["$","main",null,{"className":"blog-main","children":["$","div",null,{"className":"site-shell","children":["$","article",null,{"className":"blog-post site-shell__inner","children":[["$","$Lc",null,{"href":"/posts/","className":"blog-post__back","children":"← 목록으로"}],["$","div",null,{"className":"blog-post__meta","children":["$","span",null,{"children":"2024-10-28"}]}],["$","h1",null,{"className":"blog-post__title","children":"스타일·리소스·테마 관리"}],["$","div",null,{"className":"blog-post__body blog-post__body--markdown","children":["$","div",null,{"className":"markdown-body","dangerouslySetInnerHTML":{"__html":"$2d"}}]}],"$L2e","$L2f"]}]}]}]]
+30:I[644398,["$2","$7","$8","$9","$a","$b"],"default"]
+2e:["$","$L30",null,{"pathKey":"wpf-04"}]
+2f:["$","nav",null,{"className":"blog-post__footer-nav","aria-label":"포스트 이동","children":[["$","div",null,{"className":"blog-post__adjacent","children":[["$","$Lc",null,{"href":"/posts/wpf-03/","className":"blog-post__adjacent-link blog-post__adjacent-link--prev","children":[["$","span",null,{"className":"blog-post__adjacent-label","children":"이전 글"}],["$","span",null,{"className":"blog-post__adjacent-title","children":"이벤트 대신 ICommand로 액션 연결하기"}]]}],["$","$Lc",null,{"href":"/posts/wpf-05/","className":"blog-post__adjacent-link blog-post__adjacent-link--next","children":[["$","span",null,{"className":"blog-post__adjacent-label","children":"다음 글"}],["$","span",null,{"className":"blog-post__adjacent-title","children":"화면 전환과 다이얼로그 패턴"}]]}]]}],["$","$Lc",null,{"href":"/posts/","className":"blog-post__back blog-post__back--footer","children":"← 목록으로"}]]}]
+23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+31:I[27201,["$2"],"IconMark"]
+27:[["$","title","0",{"children":"스타일·리소스·테마 관리 · Kaisa"}],["$","meta","1",{"name":"description","content":"ResourceDictionary에 색과 스타일을 모아 StaticResource/DynamicResource로 참조하고, 파일 분리로 테마를 운영하는 방법을 정리한다."}],["$","meta","2",{"name":"application-name","content":"Kaisa"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","meta","4",{"name":"naver-site-verification","content":"4bc13b857695ff44988c260cb26124eedbcda90e"}],["$","link","5",{"rel":"canonical","href":"https://kaisa.co.kr/posts/wpf-04/"}],["$","meta","6",{"property":"og:title","content":"스타일·리소스·테마 관리 · Kaisa"}],["$","meta","7",{"property":"og:description","content":"ResourceDictionary에 색과 스타일을 모아 StaticResource/DynamicResource로 참조하고, 파일 분리로 테마를 운영하는 방법을 정리한다."}],["$","meta","8",{"property":"og:url","content":"https://kaisa.co.kr/posts/wpf-04/"}],["$","meta","9",{"property":"og:site_name","content":"Kaisa"}],["$","meta","10",{"property":"og:locale","content":"ko_KR"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary"}],["$","meta","13",{"name":"twitter:title","content":"스타일·리소스·테마 관리 · Kaisa"}],["$","meta","14",{"name":"twitter:description","content":"ResourceDictionary에 색과 스타일을 모아 StaticResource/DynamicResource로 참조하고, 파일 분리로 테마를 운영하는 방법을 정리한다."}],["$","link","15",{"rel":"shortcut icon","href":"/img/common/favicon.ico"}],["$","link","16",{"rel":"icon","href":"/img/common/favicon.ico"}],["$","link","17",{"rel":"apple-touch-icon","href":"/img/common/favicon.ico"}],["$","$L31","18",{}]]
+2c:null
